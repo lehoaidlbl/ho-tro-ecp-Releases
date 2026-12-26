@@ -1,0 +1,634 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hướng dẫn sử dụng — ECP Tổng hợp người thực hiện (v1.2.0)</title>
+  <style>
+    :root {
+      --bg: #edf1f7;
+      --surface: #ffffff;
+      --surface-subtle: #f8fafc;
+      --border: #dbe3ee;
+      --text: #0f172a;
+      --text-secondary: #475569;
+      --primary: #1d4ed8;
+      --primary-soft: #eff6ff;
+      --emerald: #059669;
+      --emerald-soft: #ecfdf5;
+      --teal: #0d9488;
+      --teal-soft: #f0fdfa;
+      --amber: #d97706;
+      --amber-soft: #fffbeb;
+      --danger: #dc2626;
+      --danger-soft: #fef2f2;
+      --orange: #ea580c;
+      --radius: 12px;
+      --shadow: 0 2px 6px rgba(15, 23, 42, 0.05), 0 8px 20px rgba(15, 23, 42, 0.04);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      font-size: 14.5px;
+      line-height: 1.6;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, #0f172a 0%, #172554 55%, #1e3a8a 100%);
+      color: #ffffff;
+      padding: 36px 20px 32px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.2);
+    }
+
+    .hero-inner {
+      max-width: 980px;
+      margin: 0 auto;
+    }
+
+    .hero-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .logo-box {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: linear-gradient(145deg, #3b82f6, #1d4ed8);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      box-shadow: 0 2px 10px rgba(59, 130, 246, 0.45);
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      color: #f8fafc;
+    }
+
+    h1 {
+      margin: 0 0 8px;
+      font-size: 28px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.25;
+    }
+
+    .hero-desc {
+      margin: 0;
+      font-size: 15px;
+      color: #cbd5e1;
+      max-width: 780px;
+    }
+
+    .container {
+      max-width: 980px;
+      margin: 22px auto 40px;
+      padding: 0 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .toc {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding: 12px 14px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+
+    .toc a {
+      text-decoration: none;
+      color: var(--primary);
+      background: var(--primary-soft);
+      border: 1px solid #bfdbfe;
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .toc a:hover {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+    }
+
+    .section {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 22px 24px;
+    }
+
+    .section-title {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin: 0 0 14px;
+      padding-bottom: 10px;
+      border-bottom: 2px solid #e2e8f0;
+      font-size: 19px;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .step-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      background: linear-gradient(180deg, #2563eb 0%, #1d4ed8 100%);
+      color: #ffffff;
+      font-size: 14px;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+
+    h3 {
+      margin: 16px 0 8px;
+      font-size: 15.5px;
+      font-weight: 700;
+      color: #1e293b;
+    }
+
+    p {
+      margin: 0 0 10px;
+      color: #1e293b;
+    }
+
+    ul, ol {
+      margin: 6px 0 12px;
+      padding-left: 22px;
+    }
+
+    li {
+      margin-bottom: 6px;
+    }
+
+    code {
+      font-family: Consolas, Monaco, monospace;
+      font-size: 13px;
+      padding: 1px 6px;
+      border-radius: 5px;
+      background: #f1f5f9;
+      border: 1px solid #cbd5e1;
+      color: #0f172a;
+    }
+
+    .feature-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 8px;
+    }
+
+    @media (max-width: 720px) {
+      .feature-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .feature-card {
+      border: 1px solid var(--border);
+      border-top: 3px solid #2563eb;
+      border-radius: 10px;
+      background: var(--surface-subtle);
+      padding: 14px 15px;
+    }
+
+    .feature-card.amber { border-top-color: var(--amber); }
+    .feature-card.teal { border-top-color: var(--teal); }
+    .feature-card.emerald { border-top-color: var(--emerald); }
+
+    .feature-card strong {
+      display: block;
+      margin-bottom: 4px;
+      font-size: 14.5px;
+      color: var(--text);
+    }
+
+    .feature-card span {
+      font-size: 13.5px;
+      color: var(--text-secondary);
+    }
+
+    .callout {
+      padding: 12px 15px;
+      border-radius: 8px;
+      border-left: 4px solid #2563eb;
+      background: var(--primary-soft);
+      margin: 12px 0;
+      font-size: 13.5px;
+    }
+
+    .callout.warn {
+      border-left-color: var(--amber);
+      background: var(--amber-soft);
+      color: #78350f;
+    }
+
+    .callout.ok {
+      border-left-color: var(--emerald);
+      background: var(--emerald-soft);
+      color: #064e3b;
+    }
+
+    .callout.teal {
+      border-left-color: var(--teal);
+      background: var(--teal-soft);
+      color: #134e4a;
+    }
+
+    .steps-list {
+      counter-reset: install-step;
+      list-style: none;
+      padding-left: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .steps-list li {
+      counter-increment: install-step;
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+      padding: 10px 14px;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      background: var(--surface-subtle);
+      margin-bottom: 0;
+    }
+
+    .steps-list li::before {
+      content: counter(install-step);
+      width: 24px;
+      height: 24px;
+      border-radius: 999px;
+      background: #1e293b;
+      color: #ffffff;
+      font-size: 12.5px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .btn-mock {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 9px;
+      border-radius: 6px;
+      font-size: 12.5px;
+      font-weight: 700;
+      border: 1.5px solid transparent;
+      vertical-align: middle;
+      white-space: nowrap;
+    }
+
+    .btn-mock-blue { background: #1d4ed8; color: #ffffff; border-color: #1e40af; }
+    .btn-mock-amber { background: #fef3c7; color: #92400e; border-color: #f59e0b; }
+    .btn-mock-teal { background: #ccfbf1; color: #115e59; border-color: #0d9488; }
+    .btn-mock-green { background: #059669; color: #ffffff; border-color: #047857; }
+    .btn-mock-light { background: #eff6ff; color: #1d4ed8; border-color: #93c5fd; }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      white-space: nowrap;
+      color: #ffffff;
+    }
+
+    .badge-ok { background: #059669; }
+    .badge-danger { background: #dc2626; }
+    .badge-warn { background: #d97706; }
+    .badge-manual { background: #ea580c; }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 10px 0 14px;
+      font-size: 13.5px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+    }
+
+    thead th {
+      background: #1e293b;
+      color: #f8fafc;
+      text-align: left;
+      padding: 9px 12px;
+      font-size: 12px;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+    }
+
+    tbody td {
+      padding: 9px 12px;
+      border-top: 1px solid #e2e8f0;
+      vertical-align: top;
+    }
+
+    tbody tr:nth-child(even) td {
+      background: #f8fafc;
+    }
+
+    .faq-item {
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 12px 15px;
+      background: var(--surface-subtle);
+      margin-bottom: 10px;
+    }
+
+    .faq-item:last-child {
+      margin-bottom: 0;
+    }
+
+    .faq-q {
+      font-weight: 700;
+      color: #0f172a;
+      margin-bottom: 4px;
+    }
+
+    .footer {
+      text-align: center;
+      color: #64748b;
+      font-size: 13px;
+      padding: 10px 0 6px;
+    }
+
+    @media print {
+      body { background: #ffffff; }
+      .hero { background: #1e293b !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      .toc { display: none; }
+      .section { box-shadow: none; break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="hero-inner">
+      <div class="hero-top">
+        <span class="logo-box" aria-hidden="true">⚡</span>
+        <span class="pill">Tiện ích Chrome / Microsoft Edge</span>
+        <span class="pill">Phiên bản v1.2.0</span>
+        <span class="pill">Chạy trực tiếp trên máy (Offline mặc định)</span>
+      </div>
+      <h1>Hướng dẫn sử dụng — ECP Tổng hợp người thực hiện</h1>
+      <p class="hero-desc">
+        Công cụ hỗ trợ tổng hợp danh sách người thực hiện, chấm công CHTT, kiểm soát tên theo ảnh Phương án,
+        kiểm soát số người trong ảnh hiện trường Bước 1 và xuất báo cáo Excel 6 sheet chuẩn biểu mẫu từ hệ thống ECP.
+      </p>
+    </div>
+  </header>
+
+  <main class="container">
+    <nav class="toc" aria-label="Mục lục nhanh">
+      <a href="#tinh-nang">1. Tính năng chính</a>
+      <a href="#cai-dat">2. Cài đặt (30 giây)</a>
+      <a href="#cach-dung">3. 3 cách sử dụng</a>
+      <a href="#trang-thai">4. Ý nghĩa màu &amp; nhãn</a>
+      <a href="#tuy-chinh">5. Đơn vị khác &amp; AI tùy chọn</a>
+      <a href="#bao-mat-faq">6. Bảo mật, FAQ &amp; Cập nhật</a>
+    </nav>
+
+    <section id="tinh-nang" class="section">
+      <h2 class="section-title"><span class="step-num">1</span>Tiện ích này làm được gì?</h2>
+      <div class="feature-grid">
+        <div class="feature-card">
+          <strong>Tổng hợp người thực hiện &amp; CHTT</strong>
+          <span>Lấy đầy đủ danh sách từ nút <em>Cập nhật phiếu công tác (HTML)</em> cho LCT (gồm cả người mới chưa ký số PDF) và tự đọc PDF ký số cho PCT.</span>
+        </div>
+        <div class="feature-card amber">
+          <strong>Kiểm soát ảnh Phương án (CHTT &amp; NCP)</strong>
+          <span>Tự đọc ảnh trong mục <em>Hồ sơ phiên làm việc</em> của PCT để đối chiếu tên CHTT và NCP (nếu ảnh có ghi) với thông tin trên phiên.</span>
+        </div>
+        <div class="feature-card teal">
+          <strong>Kiểm soát người trong ảnh Bước 1</strong>
+          <span>Tự phân nhánh nội bộ ký số, phiếu giấy hay nhà thầu ngoài; khử trùng ảnh gửi lặp và đánh số từng người phát hiện trên ảnh.</span>
+        </div>
+        <div class="feature-card emerald">
+          <strong>Xuất Excel 6 sheet &amp; mở nhanh ECP</strong>
+          <span>Giữ nguyên mẫu <code>TH số ngày điều động</code> &amp; <code>CHTT</code> (tô vàng Thứ 7/CN, công thức sẵn), kèm nút <strong>Vào phiên</strong> / <strong>Xem ảnh</strong> trên mọi bảng và file Excel.</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="cai-dat" class="section">
+      <h2 class="section-title"><span class="step-num">2</span>Cài đặt nhanh trong 30 giây (Chrome / Microsoft Edge)</h2>
+      <ol class="steps-list">
+        <div>
+          <strong>Giải nén file <code>.zip</code></strong> vào một thư mục cố định trên máy (ví dụ: <code>D:\ECP-Extension</code>).
+        </div>
+        <div>
+          Mở trình duyệt và gõ vào thanh địa chỉ:<br />
+          • Google Chrome: <code>chrome://extensions</code> &nbsp;&nbsp;|&nbsp;&nbsp; Microsoft Edge: <code>edge://extensions</code>
+        </div>
+        <div>
+          Bật công tắc <strong>Developer mode</strong> (<em>Chế độ dành cho nhà phát triển</em>) ở góc trên bên phải (Chrome) hoặc thanh bên trái (Edge).
+        </div>
+        <div>
+          Nhấn nút <strong>Load unpacked</strong> (<em>Tải tiện ích đã giải nén</em>).
+        </div>
+        <div>
+          Chọn đúng thư mục <strong><code>extension</code></strong> bên trong thư mục vừa giải nén (nơi có chứa file <code>manifest.json</code>). Biểu tượng tia sét xanh sẽ xuất hiện trên thanh tiện ích!
+        </div>
+      </ol>
+      <div class="callout warn">
+        <strong>Lưu ý quan trọng:</strong> Sau khi cài xong, <strong>không xóa hoặc di chuyển</strong> thư mục <code>D:\ECP-Extension</code>. Nếu xóa/di chuyển, trình duyệt sẽ không tìm thấy tiện ích.
+      </div>
+    </section>
+
+    <section id="cach-dung" class="section">
+      <h2 class="section-title"><span class="step-num">3</span>Ba cách dùng hằng ngày</h2>
+      <p>Trước khi chạy, hãy đăng nhập hệ thống ECP tại <code>https://at.npc.com.vn:8094/Admin/PhienLV/Index</code>.</p>
+
+      <h3>A. Tổng hợp toàn bộ &amp; Xuất Excel 6 sheet</h3>
+      <ol>
+        <li>Nhấn nút <span class="btn-mock btn-mock-blue">Tổng hợp người thực hiện</span> ngay trên thanh công cụ ECP (cạnh nút Báo cáo), hoặc bấm vào biểu tượng tiện ích trên trình duyệt.</li>
+        <li>Chọn khoảng thời gian bằng nút nhanh (<strong>Tháng này / Tháng trước / Quý này / Cả năm</strong>), ô chọn tháng, hoặc <strong>Từ ngày → Đến ngày</strong>. Chọn Đơn vị / Tổ đội nếu cần.</li>
+        <li>Nhấn <span class="btn-mock btn-mock-blue">Quét &amp; Tổng hợp</span>. (Có thể tích thêm 2 ô tự động kiểm soát ảnh Phương án / Bước 1 nếu muốn chạy luôn một lượt.)</li>
+        <li>Xem trước đủ 6 tab (bấm <span class="btn-mock btn-mock-light">Vào phiên</span>, <span class="btn-mock btn-mock-light">Xem ảnh</span>, <span class="btn-mock btn-mock-light">Phiếu/Lệnh</span> ở cuối mỗi dòng để mở thẳng ECP), rồi nhấn <span class="btn-mock btn-mock-green">Xuất Excel (.xlsx)</span>.</li>
+      </ol>
+
+      <h3>B. Chạy riêng Kiểm soát ảnh Phương án (không cần tổng hợp trước)</h3>
+      <ul>
+        <li>Trên trang tổng hợp: chọn tháng/đơn vị → nhấn <span class="btn-mock btn-mock-amber">Kiểm soát ảnh Phương án</span>.</li>
+        <li>Hoặc ngay trên bảng Danh sách phiên ECP: nhấn nút <span class="btn-mock btn-mock-amber">Kiểm soát ảnh Phương án</span> ở thanh công cụ (chạy cho tất cả PCT đang hiển thị) hoặc nút <strong>Kiểm tra ảnh PA</strong> trên từng dòng phiên.</li>
+      </ul>
+
+      <h3>C. Chạy riêng Kiểm soát người ảnh Bước 1 (cả PCT &amp; LCT, không cần tổng hợp trước)</h3>
+      <ul>
+        <li>Trên trang tổng hợp: chọn tháng/đơn vị → nhấn <span class="btn-mock btn-mock-teal">Kiểm soát người Bước 1</span>.</li>
+        <li>Hoặc ngay trên bảng Danh sách phiên ECP: nhấn nút <span class="btn-mock btn-mock-teal">Kiểm soát người Bước 1</span> ở thanh công cụ (chạy cho tất cả phiên PCT &amp; LCT đang hiển thị) hoặc nút <strong>Kiểm tra Bước 1</strong> trên từng dòng phiên.</li>
+        <li>Nhấn trực tiếp vào nhãn kết quả màu (xanh/đỏ/vàng) để mở hộp thoại xem ảnh đã đánh số <code>1, 2, 3...</code> và danh sách ảnh gửi trùng/ảnh bị loại.</li>
+      </ul>
+
+      <div class="callout ok">
+        <strong>Mẹo nhanh:</strong> Ba công tắc phía trên bảng (<em>Phiên nhà thầu → Người cho phép</em>, <em>Bỏ qua T7, CN</em>, <em>Tự động quét toàn bộ nhân sự</em>) bật/tắt có hiệu lực <strong>tức thì</strong> mà không cần quét lại ECP.
+      </div>
+    </section>
+
+    <section id="trang-thai" class="section">
+      <h2 class="section-title"><span class="step-num">4</span>Ý nghĩa màu sắc &amp; nhãn trạng thái</h2>
+
+      <h3>Kiểm soát ảnh Phương án (nhóm ảnh “Hồ sơ phiên làm việc” của PCT)</h3>
+      <div class="callout ok">
+        <strong>Quy tắc quan trọng:</strong> Tên <strong>CHTT</strong> trong ảnh là bắt buộc để đối chiếu. Tên <strong>Người cho phép (NCP)</strong> <u>không bắt buộc</u> phải có trong BBKSHT hoặc ảnh Phương án — nếu ảnh không ghi NCP mà CHTT khớp thì vẫn tính <span class="badge badge-ok">✓ Khớp PA</span>. Tiện ích chỉ báo đỏ <span class="badge badge-danger">⚠ Lệch PA</span> khi ảnh <em>có</em> ghi tên NCP nhưng khác với trên phiên.
+      </div>
+      <table>
+        <thead>
+          <tr>
+            <th style="width: 210px;">Nhãn hiển thị</th>
+            <th>Ý nghĩa &amp; việc cần làm</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><span class="badge badge-ok">✓ Khớp PA</span></td>
+            <td>CHTT trong ảnh trùng khớp với phiên (NCP khớp, hoặc ảnh không ghi NCP — không bắt buộc).</td>
+          </tr>
+          <tr>
+            <td><span class="badge badge-danger">⚠ Lệch PA</span></td>
+            <td>Tên CHTT (hoặc tên NCP khi ảnh có ghi) không trùng với trên phiên. Nhấn vào nhãn để xem so sánh và mở ảnh đối chiếu.</td>
+          </tr>
+          <tr>
+            <td><span class="badge badge-warn">! Chưa thấy tên CHTT</span></td>
+            <td>Đã đọc ảnh Hồ sơ phiên nhưng chưa thấy ghi tên CHTT để đối chiếu.</td>
+          </tr>
+          <tr>
+            <td><span class="badge badge-warn">! Chưa có ảnh PA</span></td>
+            <td>Phiên chưa tải ảnh nào vào nhóm <em>Hồ sơ phiên làm việc</em>.</td>
+          </tr>
+          <tr>
+            <td><span class="badge badge-manual">👁 Cần xem tay</span></td>
+            <td>Ảnh mờ, chữ viết tay hoặc lỗi tải từ máy chủ ảnh — mở ảnh kiểm tra thủ công.</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h3>Kiểm soát số người trong ảnh hiện trường Bước 1 (cả PCT &amp; LCT)</h3>
+      <p>Số người chuẩn của phiên (<code>N</code>) <strong>đã bao gồm CHTT</strong>: với <strong>PCT</strong> ưu tiên lấy từ <em>Danh sách thực tế Mục 4 PDF</em> → <em>Số lượng khai báo Mục 1.3</em>; với <strong>LCT</strong> ưu tiên lấy từ <em>Danh sách thực tế Mục 1.2</em> → <em>Số lượng khai báo (LCT)</em>. Tiện ích tự động chia theo 3 nhánh:</p>
+      <ul>
+        <li><strong>Nội bộ ký số:</strong> khử trùng ảnh gửi lặp, đếm ảnh đơn đứng quay mặt ra camera. Đủ <code>= N</code> người là Đạt.</li>
+        <li><strong>Nội bộ phiếu/lệnh giấy &amp; Nhà thầu ngoài:</strong> đếm số người trong ảnh nhóm đông nhất (không phụ thuộc đồng phục áo cam điện lực). Với <code>N ≥ 2</code>, đạt khi <code>N - 1 ≤ số người ≤ N</code> (cho phép trừ 1 người cầm máy chụp). Với <code>N = 1</code>, bắt buộc thấy đủ 1 người.</li>
+      </ul>
+      <table>
+        <thead>
+          <tr>
+            <th style="width: 210px;">Nhãn hiển thị</th>
+            <th>Ý nghĩa &amp; việc cần làm</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><span class="badge badge-ok">✓ Đủ X/N</span></td>
+            <td>Đủ số người theo quy tắc của phiên (nhánh ảnh nhóm chấp nhận <code>N - 1</code> vì trừ 1 người chụp).</td>
+          </tr>
+          <tr>
+            <td><span class="badge badge-danger">⚠ Thiếu X/N</span></td>
+            <td>Ít người hơn số người yêu cầu — nhấn vào nhãn hoặc nút <strong>Xem ảnh</strong> để kiểm tra lại.</td>
+          </tr>
+          <tr>
+            <td><span class="badge badge-danger">⚠ Dư X/N</span></td>
+            <td>(Nhánh ký số) Có nhiều ảnh đơn hơn <code>N</code>. Thường do 1 người chụp lặp nhiều ảnh khi chạy ở chế độ đọc trên máy — xem ảnh hoặc bật AI tùy chọn để tự gom người trùng.</td>
+          </tr>
+          <tr>
+            <td><span class="badge badge-danger">⚠ Thừa X/N</span></td>
+            <td>(Nhánh ảnh nhóm) Ảnh nhóm đông nhất có nhiều người hơn số người ghi trong phiên.</td>
+          </tr>
+          <tr>
+            <td><span class="badge badge-warn">! Chưa có ảnh Bước 1</span></td>
+            <td>Phiên chưa tải ảnh nào vào nhóm <em>Bước 1: Chuẩn bị, BPAT hiện trường</em>.</td>
+          </tr>
+          <tr>
+            <td><span class="badge badge-manual">👁 Chưa rõ số người</span></td>
+            <td>Cả danh sách thực tế Mục 4 và số khai báo Mục 1.3 đều trống, chưa có mốc để so sánh.</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section id="tuy-chinh" class="section">
+      <h2 class="section-title"><span class="step-num">5</span>Dùng cho đơn vị khác &amp; Bật AI đọc ảnh (tùy chọn)</h2>
+      <ul>
+        <li><strong>Không bắt buộc nhập tay danh sách nhân sự:</strong> mặc định công tắc <em>Tự động quét toàn bộ nhân sự</em> đã bật sẵn, tiện ích tự đồng bộ danh bạ từ ECP cho đúng đơn vị bạn chọn.</li>
+        <li><strong>Đổi tên Công ty / Đơn vị / người ký Excel:</strong> nhấn nút <strong>Cấu hình đơn vị</strong> ở góc trên bên phải → sửa thông tin → nhấn <strong>Lưu &amp; Áp dụng</strong>. Nếu muốn giữ khung nhân sự cố định (hiện cả người có 0 ngày), tắt công tắc tự động và nhấn <strong>Tải từ ECP</strong> để nạp danh sách 1 bấm.</li>
+        <li><strong>Bật AI đọc ảnh (không bắt buộc):</strong> mặc định tiện ích đọc ảnh 100% trên máy (miễn phí, bảo mật). Nếu đơn vị thường có ảnh chụp nghiêng, chữ viết tay, hoặc muốn tự gom nhóm 1 người chụp lặp nhiều ảnh ở Bước 1, nhấn nút <strong>Cấu hình AI</strong> ngay trên thanh tiêu đề (có nhãn trạng thái <code>Trên máy</code> / <code>Gemini ✓</code> / <code>OpenAI ✓</code>) → chọn chế độ <em>Kết hợp</em> hoặc <em>Dùng AI đọc ảnh trực tiếp</em> và dán API Key <strong>Google Gemini</strong> (<code>aistudio.google.com/apikey</code>) hoặc <strong>OpenAI</strong> (<code>platform.openai.com/api-keys</code>) riêng của bạn (không dùng mật khẩu tài khoản web).</li>
+      </ul>
+    </section>
+
+    <section id="bao-mat-faq" class="section">
+      <h2 class="section-title"><span class="step-num">6</span>Bảo mật, Câu hỏi thường gặp &amp; Cập nhật bản mới</h2>
+      <div class="callout teal">
+        <strong>Cam kết bảo mật:</strong> Tiện ích <strong>không thu thập, không lưu mật khẩu hay cookie ECP</strong>. Toàn bộ quá trình quét dữ liệu, đọc chữ trên ảnh Phương án và đếm người Bước 1 mặc định chạy <strong>100% trên máy của bạn</strong>. Ảnh chỉ được gửi tới API AI khi chính bạn chủ động nhập API key và bật chế độ AI.
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q">1. Tại sao bấm chạy lại báo chưa đăng nhập hoặc hết phiên?</div>
+        <div>Bạn cần đang đăng nhập ECP trên cùng trình duyệt đó. Mở tab <code>https://at.npc.com.vn:8094/Admin/PhienLV/Index</code>, đăng nhập lại rồi bấm chạy.</div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q">2. File Excel xuất ra có giữ nguyên mẫu không?</div>
+        <div>Có. Hai sheet đầu là <code>TH số ngày điều động</code> và <code>CHTT</code> giữ nguyên hoàn toàn định dạng, công thức <code>COUNTA</code>/<code>SUM</code>, cột Thứ 7/CN tô vàng và chân chữ ký. Bốn sheet còn lại cung cấp chi tiết phiên, chi tiết từng người, thống kê cá nhân và danh sách cảnh báo kèm link mở thẳng phiên và ảnh trên ECP.</div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q">3. Đã thay ảnh mới trên ECP nhưng tiện ích vẫn hiện kết quả cũ?</div>
+        <div>Do tiện ích lưu tạm (cache) để các lần quét sau chạy nhanh. Nhấn vào nhãn kết quả của phiên đó rồi chọn <strong>Quét lại ảnh phiên này</strong> / <strong>Kiểm lại phiên này</strong>, hoặc nhấn <strong>Cấu hình AI</strong> trên thanh tiêu đề → <strong>Xóa cache</strong> để quét mới toàn bộ.</div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q">4. Tiện ích báo có bản mới trên GitHub thì cập nhật thế nào?</div>
+        <div>Tiện ích tự kiểm tra phiên bản mới từ kho công khai <code>lehoaidlbl/ho-tro-ecp-Releases</code> (hiện chấm <code>NEW</code> trên biểu tượng tiện ích và nút phiên bản trên thanh tiêu đề — bấm vào để xem ghi chú cập nhật). Cách nhanh nhất: nháy đúp file <strong><code>CapNhat-ECP.bat</code></strong> trong thư mục cài đặt (ví dụ <code>D:\ECP-Extension</code>) để tự tải &amp; giải nén đè thư mục <code>extension</code> (giữ nguyên 100% cấu hình đơn vị và API Key) → mở <code>chrome://extensions</code> (hoặc <code>edge://extensions</code>) nhấn nút <strong>Tải lại (Reload)</strong> → nhấn <code>F5</code> lại tab ECP. Nếu không dùng file <code>.bat</code>, bạn vẫn có thể tải file <code>.zip</code> bản mới và giải nén ghi đè thủ công.</div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q">5. Gặp lỗi hoặc kết quả đếm chưa sát thực tế khi dùng thử?</div>
+        <div>Hãy chụp lại màn hình kèm <strong>ID phiên</strong> (hoặc số phiếu/lệnh), mô tả ngắn trường hợp gặp phải và gửi lại cho người phụ trách để hiệu chỉnh thêm.</div>
+      </div>
+    </section>
+
+    <div class="footer">
+      ECP - Tổng hợp người thực hiện &nbsp;•&nbsp; Phiên bản v1.2.0 &nbsp;•&nbsp; Tài liệu hướng dẫn offline (có thể in hoặc lưu PDF bằng <code>Ctrl + P</code>)
+    </div>
+  </main>
+</body>
+</html>

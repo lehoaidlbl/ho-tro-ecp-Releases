@@ -1,0 +1,92 @@
+﻿====================================================================
+HƯỚNG DẪN CÀI ĐẶT & SỬ DỤNG EXTENSION TỔNG HỢP NGƯỜI THỰC HIỆN ECP
+Phiên bản: v1.2.0
+====================================================================
+
+Extension chạy hoàn toàn trên trình duyệt (không cần cài Node.js,
+không lưu mật khẩu hay cookie).
+
+--- 1. CÀI ĐẶT TRÊN CHROME / MICROSOFT EDGE (~30 giây) ---
+1. Giải nén file .zip này vào một thư mục cố định trên máy
+   (ví dụ: D:\ECP-Extension).
+   LƯU Ý: Không xóa hoặc di chuyển thư mục này sau khi cài.
+2. Mở trình duyệt:
+   - Google Chrome: gõ vào thanh địa chỉ  chrome://extensions
+   - Microsoft Edge: gõ vào thanh địa chỉ edge://extensions
+3. Bật công tắc "Developer mode" (Chế độ dành cho nhà phát triển)
+   ở góc trên bên phải (Chrome) hoặc bên trái (Edge).
+4. Nhấn nút "Load unpacked" (Tải tiện ích đã giải nén).
+5. Chọn đúng thư mục "extension" bên trong thư mục vừa giải nén
+   (thư mục có chứa file manifest.json).
+
+Mẹo: Mở file HUONG_DAN_SU_DUNG.html cùng thư mục để xem bản hướng dẫn
+trực quan đầy đủ (có màu nhãn, bảng giải thích và câu hỏi thường gặp).
+
+--- 2. CÁCH SỬ DỤNG ---
+1. Đăng nhập hệ thống ECP như bình thường:
+   https://at.npc.com.vn:8094/Admin/PhienLV/Index
+2. Trên thanh công cụ ECP (cạnh nút "Báo cáo") có sẵn 3 nút:
+   - "Tổng hợp người thực hiện": mở bảng điều hành đầy đủ & xuất Excel.
+   - "Kiểm soát ảnh Phương án": kiểm tra ngay các PCT đang hiển thị.
+   - "Kiểm soát người Bước 1": đếm người ảnh Bước 1 ngay trên trang ECP.
+3. Trên trang Tổng hợp, bạn có thể bấm "Quét & Tổng hợp" để lấy đủ 6
+   sheet, HOẶC chạy riêng "Kiểm soát ảnh Phương án" / "Kiểm soát người
+   Bước 1" mà KHÔNG cần bấm "Quét & Tổng hợp" trước.
+4. Mọi bảng và file Excel đều có nút/link mở thẳng ECP ("Vào phiên",
+   "Xem ảnh", "Phiếu/Lệnh").
+
+--- 3. NẾU DÙNG CHO ĐƠN VỊ KHÁC ---
+- KHÔNG bắt buộc nhập tay danh sách nhân viên!
+  Mặc định bật sẵn "Tự động quét toàn bộ nhân sự": tự đồng bộ danh bạ
+  từ ECP và gom đủ mọi người có phát sinh trong tháng.
+- Nhấn "Cấu hình đơn vị" để đổi tên Công ty / Đơn vị / chữ ký Excel
+  hoặc nhấn "Tải từ ECP" nếu muốn giữ khung danh sách cố định.
+- Nhấn "Lưu & Áp dụng" — trình duyệt sẽ tự ghi nhớ cho lần sau.
+
+--- 4. KIỂM SOÁT ẢNH PHƯƠNG ÁN (CHTT & NCP) ---
+- Áp dụng cho các phiên Phiếu công tác (PCT) từ nhóm ảnh
+  "Hồ sơ phiên làm việc".
+- Quy tắc: CHTT bắt buộc phải khớp. Người cho phép (NCP) KHÔNG bắt buộc
+  phải có tên trong BBKSHT hoặc ảnh Phương án (ảnh không ghi NCP mà CHTT
+  khớp vẫn tính "Khớp PA" màu xanh). Chỉ báo đỏ "Lệch PA" khi ảnh CÓ ghi
+  tên NCP nhưng khác với trên phiên.
+- Mặc định đọc ảnh 100% TRÊN MÁY (Tesseract.js đóng gói sẵn, không gửi
+  ảnh ra ngoài). Có thể nhấn nút "Cấu hình AI" trên thanh tiêu đề để gắn
+  API Key Google Gemini hoặc OpenAI (không yêu cầu đăng nhập tài khoản web).
+- Nhãn trạng thái: Khớp PA (xanh lá), Lệch PA (đỏ), Chưa thấy tên CHTT
+  (vàng), Chưa có ảnh PA (vàng), Cần xem tay (cam).
+
+--- 5. KIỂM SOÁT SỐ NGƯỜI TRONG ẢNH HIỆN TRƯỜNG BƯỚC 1 ---
+- Áp dụng cho CẢ phiên PCT và LCT từ nhóm ảnh "Bước 1: Chuẩn bị, BPAT hiện trường".
+- Mốc chuẩn N đã gồm CHTT (PCT: Danh sách Mục 4 PDF -> Khai báo Mục 1.3;
+  LCT: Danh sách Mục 1.2 -> Số lượng khai báo LCT):
+  + Nội bộ ký số: khử trùng ảnh gửi lặp, đếm ảnh đơn quay mặt ra; = N là Đạt.
+  + Nội bộ phiếu/lệnh giấy & Nhà thầu ngoài: đếm nhiều nhất trong 1 ảnh (không
+    phụ thuộc áo cam); N >= 2 đạt khi N-1 <= số người <= N (trừ 1 người chụp).
+- Nhãn trạng thái: Đủ X/N (xanh lá), Thiếu X/N / Dư X/N / Thừa X/N (đỏ),
+  Chưa có ảnh Bước 1 (vàng), Chưa rõ số người (cam).
+  Lưu ý: Nhánh ký số báo "Dư X/N" ở chế độ đọc trên máy thường do 1 người
+  chụp lặp nhiều ảnh đơn — bấm vào nhãn để xem ảnh hoặc bật AI tùy chọn.
+- Mặc định chạy 100% TRÊN MÁY (MediaPipe WASM cục bộ, không gửi ảnh ra ngoài).
+
+--- 6. QUY TẮC TỔNG HỢP & FILE EXCEL (6 SHEET) ---
+- Giữ nguyên mẫu 2 sheet "TH số ngày điều động" và "CHTT" (tô vàng T7/CN,
+  công thức COUNTA/SUM, chân chữ ký tự đẩy theo số người).
+- Tính cả Thứ 7, Chủ nhật (có công tắc "Bỏ qua T7, CN" nếu cần).
+- Phiên nhà thầu tự động tính cho Người cho phép.
+- Khi ảnh trên ECP vừa được cập nhật, nhấn "Quét lại ảnh phiên này" /
+  "Kiểm lại phiên này", hoặc nhấn "Cấu hình AI" -> "Xóa cache".
+
+--- 7. CẬP NHẬT PHIÊN BẢN MỚI & GỬI GÓP Ý ---
+Tiện ích tự kiểm tra bản mới từ GitHub công khai:
+https://github.com/lehoaidlbl/ho-tro-ecp-Releases
+Khi có bản mới, thanh tiêu đề và biểu tượng tiện ích sẽ hiện thông báo:
+1. Cách nhanh nhất (1 bấm): Nháy đúp file "CapNhat-ECP.bat" nằm ngay
+   trong thư mục cài đặt (ví dụ D:\ECP-Extension) — script tự tải bản
+   mới nhất, kiểm tra gói hợp lệ và giải nén đè thư mục "extension".
+   Toàn bộ cấu hình đơn vị, nhân sự và API Key được giữ nguyên 100%.
+2. Cách thủ công: Tải file .zip bản mới từ GitHub Releases rồi giải nén
+   ghi đè vào đúng thư mục cũ (D:\ECP-Extension\extension).
+3. Sau cả 2 cách: vào chrome://extensions hoặc edge://extensions, nhấn
+   nút "Reload" / "Tải lại" ở thẻ Extension rồi nhấn F5 ở tab ECP.
+4. Khi gặp lỗi dùng thử, gửi kèm ảnh màn hình và ID phiên để hiệu chỉnh.
