@@ -1,6 +1,6 @@
 ﻿====================================================================
-HƯỚNG DẪN CÀI ĐẶT & SỬ DỤNG EXTENSION TỔNG HỢP NGƯỜI THỰC HIỆN ECP
-Phiên bản: v1.2.0
+HƯỚNG DẪN CÀI ĐẶT & SỬ DỤNG TIỆN ÍCH Ho-tro-ECP
+Phiên bản: v1.2.1
 ====================================================================
 
 Extension chạy hoàn toàn trên trình duyệt (không cần cài Node.js,
@@ -8,7 +8,7 @@ không lưu mật khẩu hay cookie).
 
 --- 1. CÀI ĐẶT TRÊN CHROME / MICROSOFT EDGE (~30 giây) ---
 1. Giải nén file .zip này vào một thư mục cố định trên máy
-   (ví dụ: D:\ECP-Extension).
+   (ví dụ: D:\Ho-tro-ECP).
    LƯU Ý: Không xóa hoặc di chuyển thư mục này sau khi cài.
 2. Mở trình duyệt:
    - Google Chrome: gõ vào thanh địa chỉ  chrome://extensions
@@ -26,9 +26,9 @@ trực quan đầy đủ (có màu nhãn, bảng giải thích và câu hỏi th
 1. Đăng nhập hệ thống ECP như bình thường:
    https://at.npc.com.vn:8094/Admin/PhienLV/Index
 2. Trên thanh công cụ ECP (cạnh nút "Báo cáo") có sẵn 3 nút:
-   - "Tổng hợp người thực hiện": mở bảng điều hành đầy đủ & xuất Excel.
    - "Kiểm soát ảnh Phương án": kiểm tra ngay các PCT đang hiển thị.
    - "Kiểm soát người Bước 1": đếm người ảnh Bước 1 ngay trên trang ECP.
+   - "Tổng hợp người thực hiện": mở bảng điều hành đầy đủ & xuất Excel.
 3. Trên trang Tổng hợp, bạn có thể bấm "Quét & Tổng hợp" để lấy đủ 6
    sheet, HOẶC chạy riêng "Kiểm soát ảnh Phương án" / "Kiểm soát người
    Bước 1" mà KHÔNG cần bấm "Quét & Tổng hợp" trước.
@@ -82,11 +82,11 @@ Tiện ích tự kiểm tra bản mới từ GitHub công khai:
 https://github.com/lehoaidlbl/ho-tro-ecp-Releases
 Khi có bản mới, thanh tiêu đề và biểu tượng tiện ích sẽ hiện thông báo:
 1. Cách nhanh nhất (1 bấm): Nháy đúp file "CapNhat-ECP.bat" nằm ngay
-   trong thư mục cài đặt (ví dụ D:\ECP-Extension) — script tự tải bản
+   trong thư mục cài đặt (ví dụ D:\Ho-tro-ECP) — script tự tải bản
    mới nhất, kiểm tra gói hợp lệ và giải nén đè thư mục "extension".
    Toàn bộ cấu hình đơn vị, nhân sự và API Key được giữ nguyên 100%.
 2. Cách thủ công: Tải file .zip bản mới từ GitHub Releases rồi giải nén
-   ghi đè vào đúng thư mục cũ (D:\ECP-Extension\extension).
+   ghi đè vào đúng thư mục cũ (D:\Ho-tro-ECP\extension).
 3. Sau cả 2 cách: vào chrome://extensions hoặc edge://extensions, nhấn
    nút "Reload" / "Tải lại" ở thẻ Extension rồi nhấn F5 ở tab ECP.
 4. Khi gặp lỗi dùng thử, gửi kèm ảnh màn hình và ID phiên để hiệu chỉnh.

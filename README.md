@@ -1,6 +1,6 @@
-# ECP - Tổng hợp người thực hiện (Bản phát hành)
+# Ho-tro-ECP (Bản phát hành)
 
-Kho phát hành chính thức cho người dùng tiện ích trình duyệt **ECP - Tổng hợp người thực hiện** (mới nhất: **`v1.2.0`**).
+Kho phát hành chính thức cho người dùng tiện ích trình duyệt **Ho-tro-ECP** (mới nhất: **`v1.2.1`**).
 
 > Tải bản cài mới nhất tại: **https://github.com/lehoaidlbl/ho-tro-ecp-Releases/releases/latest**
 
@@ -8,8 +8,8 @@ Kho phát hành chính thức cho người dùng tiện ích trình duyệt **EC
 
 ## 1. Cài đặt lần đầu (~30 giây)
 
-1. Tải file **`ECP-TongHop-NguoiThucHien-v1.2.0.zip`** tại mục [Releases mới nhất](https://github.com/lehoaidlbl/ho-tro-ecp-Releases/releases/latest).
-2. Giải nén vào một thư mục cố định trên máy (ví dụ: `D:\ECP-Extension`). **Không xóa hoặc di chuyển thư mục này sau khi cài.**
+1. Tải file **`Ho-tro-ECP-v1.2.1.zip`** tại mục [Releases mới nhất](https://github.com/lehoaidlbl/ho-tro-ecp-Releases/releases/latest).
+2. Giải nén vào một thư mục cố định trên máy (ví dụ: `D:\Ho-tro-ECP`). **Không xóa hoặc di chuyển thư mục này sau khi cài.**
 3. Mở trình duyệt:
    - **Google Chrome:** gõ `chrome://extensions`
    - **Microsoft Edge:** gõ `edge://extensions`
@@ -24,10 +24,10 @@ Mẹo: Mở file [`HUONG_DAN_SU_DUNG.html`](HUONG_DAN_SU_DUNG.html) để xem h�
 
 Khi tiện ích thông báo **Có bản mới** trên thanh tiêu đề (hoặc chấm xanh `NEW` ở biểu tượng tiện ích):
 
-1. Nháy đúp file **`CapNhat-ECP.bat`** ngay trong thư mục cài đặt (`D:\ECP-Extension`).
+1. Nháy đúp file **`CapNhat-ECP.bat`** ngay trong thư mục cài đặt (`D:\Ho-tro-ECP`).
    - Script tự tải gói mới nhất từ kho này, kiểm tra hợp lệ và giải nén đè thư mục `extension/`.
    - Toàn bộ cấu hình đơn vị, danh sách nhân sự và API Key AI được **giữ nguyên 100%**.
-2. Vào `chrome://extensions` (hoặc `edge://extensions`), nhấn nút **Tải lại (↻)** ở thẻ **ECP - Tổng hợp người thực hiện**.
+2. Vào `chrome://extensions` (hoặc `edge://extensions`), nhấn nút **Tải lại (↻)** ở thẻ **Ho-tro-ECP**.
 3. Quay lại tab ECP và nhấn **`F5`**.
 
 > Nếu máy bạn chưa có sẵn file `CapNhat-ECP.bat`, có thể tải riêng tại [đây](CapNhat-ECP.bat) và đặt vào cùng thư mục với thư mục `extension`.

@@ -1,7 +1,7 @@
 @echo off
 setlocal
 chcp 65001 >nul
-title Cap nhat Tien ich ECP - Tong hop nguoi thuc hien
+title Cap nhat Tien ich Ho-tro-ECP
 set "ECP_BAT_PATH=%~f0"
 set "ECP_BASE_DIR=%~dp0"
 powershell.exe -NoProfile -ExecutionPolicy Bypass -Command "[Console]::OutputEncoding = [Text.Encoding]::UTF8; $raw = [IO.File]::ReadAllText($env:ECP_BAT_PATH, [Text.Encoding]::UTF8); $tag = '#__ECP_' + 'UPDATER_PS__'; $idx = $raw.LastIndexOf($tag); if ($idx -lt 0) { throw 'Khong tim thay ma cap nhat trong file .bat' }; & ([ScriptBlock]::Create($raw.Substring($idx))) $env:ECP_BASE_DIR"
@@ -114,7 +114,7 @@ $LocalVer = Read-ManifestVersion (Join-Path $ExtDir 'manifest.json')
 $TempDir = Join-Path ([IO.Path]::GetTempPath()) ('ecp-updater-' + [Guid]::NewGuid().ToString('N'))
 
 Write-Host '====================================================================' -ForegroundColor Cyan
-Write-Host '  CẬP NHẬT TIỆN ÍCH ECP - TỔNG HỢP NGƯỜI THỰC HIỆN' -ForegroundColor Cyan
+Write-Host '  CẬP NHẬT TIỆN ÍCH Ho-tro-ECP' -ForegroundColor Cyan
 Write-Host '====================================================================' -ForegroundColor Cyan
 Write-Host ("Thư mục tiện ích : {0}" -f $ExtDir)
 Write-Host ("Phiên bản hiện tại: {0}" -f $(if ($LocalVer) { "v$LocalVer" } else { 'Chưa cài đặt' }))
@@ -179,7 +179,10 @@ try {
 
     $ZipAsset = $null
     if ($Release.assets) {
-      $ZipAsset = $Release.assets | Where-Object { $_.name -match '^ECP-TongHop-NguoiThucHien.*\.zip$' } | Select-Object -First 1
+      $ZipAsset = $Release.assets | Where-Object { $_.name -match '^Ho-tro-ECP.*\.zip$' } | Select-Object -First 1
+      if (-not $ZipAsset) {
+        $ZipAsset = $Release.assets | Where-Object { $_.name -match '^ECP-TongHop-NguoiThucHien.*\.zip$' } | Select-Object -First 1
+      }
       if (-not $ZipAsset) {
         $ZipAsset = $Release.assets | Where-Object { $_.name -match '\.zip$' } | Select-Object -First 1
       }
@@ -296,7 +299,7 @@ try {
   Write-Host ''
   Write-Host 'Bước cuối cùng để áp dụng bản mới:' -ForegroundColor Yellow
   Write-Host '  1. Mở chrome://extensions (hoặc edge://extensions) trên trình duyệt.'
-  Write-Host '  2. Nhấn nút "Tải lại" (biểu tượng mũi tên tròn) ở thẻ ECP - Tổng hợp người thực hiện.'
+  Write-Host '  2. Nhấn nút "Tải lại" (biểu tượng mũi tên tròn) ở thẻ Ho-tro-ECP.'
   Write-Host '  3. Quay lại tab ECP và nhấn F5 để làm mới trang.'
   exit 0
 } catch {
