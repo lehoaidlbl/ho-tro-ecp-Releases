@@ -1,6 +1,6 @@
 ﻿====================================================================
 HƯỚNG DẪN CÀI ĐẶT & SỬ DỤNG TIỆN ÍCH Ho-tro-ECP
-Phiên bản: v1.2.3
+Phiên bản: v1.2.4
 ====================================================================
 
 Extension chạy hoàn toàn trên trình duyệt (không cần cài Node.js,
@@ -28,7 +28,7 @@ trực quan đầy đủ (có màu nhãn, bảng giải thích và câu hỏi th
 2. Trên thanh công cụ ECP (cạnh nút "Báo cáo") có sẵn 3 nút:
    - "Kiểm soát ảnh Phương án": kiểm tra ngay các PCT đang hiển thị.
    - "Kiểm soát người Bước 1": đếm người ảnh Bước 1 ngay trên trang ECP.
-   - "Tổng hợp người thực hiện": mở bảng điều hành đầy đủ & xuất Excel.
+   - "Mở trang Ho-tro-ECP": mở bảng điều hành đầy đủ (tổng hợp & xuất Excel, kiểm soát ảnh, cấu hình AI và cập nhật bản mới).
 3. Trên trang Tổng hợp, bạn có thể bấm "Quét & Tổng hợp" để lấy đủ 6
    sheet, HOẶC chạy riêng "Kiểm soát ảnh Phương án" / "Kiểm soát người
    Bước 1" mà KHÔNG cần bấm "Quét & Tổng hợp" trước.
