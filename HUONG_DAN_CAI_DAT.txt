@@ -1,6 +1,6 @@
 ﻿====================================================================
 HƯỚNG DẪN CÀI ĐẶT & SỬ DỤNG TIỆN ÍCH Ho-tro-ECP
-Phiên bản: v1.3.0
+Phiên bản: v1.4.0
 ====================================================================
 
 Extension chạy hoàn toàn trên trình duyệt (không cần cài Node.js,
@@ -81,16 +81,12 @@ trực quan đầy đủ (có màu nhãn, bảng giải thích và câu hỏi th
 - Khi ảnh trên ECP vừa được cập nhật, nhấn "Quét lại ảnh phiên này" /
   "Kiểm lại phiên này", hoặc nhấn "Cấu hình AI" -> "Xóa cache".
 
---- 7. CẬP NHẬT PHIÊN BẢN MỚI & GỬI GÓP Ý ---
-Tiện ích tự kiểm tra bản mới từ GitHub công khai:
-https://github.com/lehoaidlbl/ho-tro-ecp-Releases
-Khi có bản mới, thanh tiêu đề và biểu tượng tiện ích sẽ hiện thông báo:
-1. Cách nhanh nhất (1 bấm): Nháy đúp file "CapNhat-ECP.bat" nằm ngay
-   trong thư mục cài đặt (ví dụ D:\Ho-tro-ECP) — script tự tải bản
-   mới nhất, kiểm tra gói hợp lệ và giải nén đè thư mục "extension".
-   Toàn bộ cấu hình đơn vị, nhân sự và API Key được giữ nguyên 100%.
-2. Cách thủ công: Tải file .zip bản mới từ GitHub Releases rồi giải nén
-   ghi đè vào đúng thư mục cũ (D:\Ho-tro-ECP\extension).
-3. Sau cả 2 cách: vào chrome://extensions hoặc edge://extensions, nhấn
-   nút "Reload" / "Tải lại" ở thẻ Extension rồi nhấn F5 ở tab ECP.
-4. Khi gặp lỗi dùng thử, gửi kèm ảnh màn hình và ID phiên để hiệu chỉnh.
+--- 7. CẬP NHẬT TỰ ĐỘNG 1 BẤM (KHÔNG CẦN MỞ THƯ MỤC) ---
+1. Kích hoạt 1 lần duy nhất (không cần quyền Admin): nháy đúp file
+   "CaiDat-CapNhatTuDong.bat" trong thư mục cài (hoặc bấm nút tải file
+   kích hoạt ngay trong hộp thoại Cập nhật của Ho-tro-ECP).
+2. Từ đó về sau mãi mãi: khi thấy thông báo "Có bản mới", chỉ cần bấm
+   đúng 1 nút "Cập nhật ngay" — tiện ích tự tải, tự giải nén đè và tự
+   khởi động lại (giữ nguyên 100% cấu hình đơn vị, nhân sự và API Key).
+*(Dự phòng thủ công nếu không kích hoạt: chạy CapNhat-ECP.bat hoặc tải
+gói .zip tại https://github.com/lehoaidlbl/ho-tro-ecp-Releases/releases/latest)*

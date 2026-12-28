@@ -1,6 +1,6 @@
 # Ho-tro-ECP (Bản phát hành)
 
-Kho phát hành chính thức cho người dùng tiện ích trình duyệt **Ho-tro-ECP** (mới nhất: **`v1.3.0`**).
+Kho phát hành chính thức cho người dùng tiện ích trình duyệt **Ho-tro-ECP** (mới nhất: **`v1.4.0`**).
 
 > Tải bản cài mới nhất tại: **https://github.com/lehoaidlbl/ho-tro-ecp-Releases/releases/latest**
 
@@ -8,7 +8,7 @@ Kho phát hành chính thức cho người dùng tiện ích trình duyệt **Ho
 
 ## 1. Cài đặt lần đầu (~30 giây)
 
-1. Tải file **`Ho-tro-ECP-v1.3.0.zip`** tại mục [Releases mới nhất](https://github.com/lehoaidlbl/ho-tro-ecp-Releases/releases/latest).
+1. Tải file **`Ho-tro-ECP-v1.4.0.zip`** tại mục [Releases mới nhất](https://github.com/lehoaidlbl/ho-tro-ecp-Releases/releases/latest).
 2. Giải nén vào một thư mục cố định trên máy (ví dụ: `D:\Ho-tro-ECP`). **Không xóa hoặc di chuyển thư mục này sau khi cài.**
 3. Mở trình duyệt:
    - **Google Chrome:** gõ `chrome://extensions`
@@ -20,17 +20,12 @@ Mẹo: Mở file [`HUONG_DAN_SU_DUNG.html`](HUONG_DAN_SU_DUNG.html) để xem h�
 
 ---
 
-## 2. Cập nhật phiên bản mới (1 bấm)
+## 2. Cập nhật tự động 1 bấm (KHÔNG cần mở thư mục, KHÔNG cần tự tải)
 
-Khi tiện ích thông báo **Có bản mới** trên thanh tiêu đề (hoặc chấm xanh `NEW` ở biểu tượng tiện ích):
+1. **Kích hoạt 1 lần duy nhất (không cần quyền Admin):** nháy đúp **`CaiDat-CapNhatTuDong.bat`** trong thư mục cài (hoặc bấm nút **Tải file kích hoạt 1 lần** trong hộp thoại Cập nhật của `Ho-tro-ECP`).
+2. **Từ đó về sau:** khi thấy thông báo **Có bản mới**, chỉ cần bấm đúng **1 nút `Cập nhật ngay`** — tiện ích tự tải, tự giải nén đè và tự khởi động lại *(giữ nguyên 100% cấu hình đơn vị, nhân sự & API Key)*.
 
-1. Nháy đúp file **`CapNhat-ECP.bat`** ngay trong thư mục cài đặt (`D:\Ho-tro-ECP`).
-   - Script tự tải gói mới nhất từ kho này, kiểm tra hợp lệ và giải nén đè thư mục `extension/`.
-   - Toàn bộ cấu hình đơn vị, danh sách nhân sự và API Key AI được **giữ nguyên 100%**.
-2. Vào `chrome://extensions` (hoặc `edge://extensions`), nhấn nút **Tải lại (↻)** ở thẻ **Ho-tro-ECP**.
-3. Quay lại tab ECP và nhấn **`F5`**.
-
-> Nếu máy bạn chưa có sẵn file `CapNhat-ECP.bat`, có thể tải riêng tại [đây](CapNhat-ECP.bat) và đặt vào cùng thư mục với thư mục `extension`.
+> *Dự phòng thủ công:* nếu chưa kích hoạt, bạn vẫn có thể nháy đúp `CapNhat-ECP.bat` hoặc tải `.zip` tại mục Releases.
 
 ---
 
