@@ -1,6 +1,6 @@
 ﻿====================================================================
 HƯỚNG DẪN CÀI ĐẶT & SỬ DỤNG TIỆN ÍCH Ho-tro-ECP
-Phiên bản: v1.2.5
+Phiên bản: v1.3.0
 ====================================================================
 
 Extension chạy hoàn toàn trên trình duyệt (không cần cài Node.js,
@@ -25,14 +25,18 @@ trực quan đầy đủ (có màu nhãn, bảng giải thích và câu hỏi th
 --- 2. CÁCH SỬ DỤNG ---
 1. Đăng nhập hệ thống ECP như bình thường:
    https://at.npc.com.vn:8094/Admin/PhienLV/Index
-2. Trên thanh công cụ ECP (cạnh nút "Báo cáo") có sẵn 3 nút:
-   - "Kiểm soát ảnh Phương án": kiểm tra ngay các PCT đang hiển thị.
-   - "Kiểm soát người Bước 1": đếm người ảnh Bước 1 ngay trên trang ECP.
-   - "Mở trang Ho-tro-ECP": mở bảng điều hành đầy đủ (tổng hợp & xuất Excel, kiểm soát ảnh, cấu hình AI và cập nhật bản mới).
-3. Trên trang Tổng hợp, bạn có thể bấm "Quét & Tổng hợp" để lấy đủ 6
-   sheet, HOẶC chạy riêng "Kiểm soát ảnh Phương án" / "Kiểm soát người
-   Bước 1" mà KHÔNG cần bấm "Quét & Tổng hợp" trước.
-4. Mọi bảng và file Excel đều có nút/link mở thẳng ECP ("Vào phiên",
+2. Trên thanh công cụ ECP (cạnh nút "Báo cáo") có cụm nút gọn:
+   - "Kiểm ảnh: [PA] [B1] [B2] [B3] [Cả phiên]" + "Mở trang Ho-tro-ECP".
+   - Trên từng dòng phiên hiển thị 4 chip màu PA • B1 • B2 • B3.
+3. Trang Ho-tro-ECP ưu tiên kiểm soát hình ảnh cả phiên (PA/B1/B2/B3),
+   đưa 2 tab "TH số ngày điều động" và "CHTT" về cuối (file Excel giữ
+   nguyên mẫu 6 sheet). Hỗ trợ lọc nhanh "Hôm nay", kiểm soát quy tắc
+   QĐ 1488 (miễn trừ Phiên tuyên truyền, Hotline; tạm thời vẫn bắt buộc
+   ảnh LCT qua công tắc cấu hình).
+4. Nút "Trực giám sát" bật theo dõi phiên hôm nay (3/5/10 phút) và cảnh
+   báo Telegram (hỗ trợ lấy Chat ID vừa nhắn /start + cột 3 nhân sự).
+   Nút "Cấu hình AI" hỗ trợ preset gemini-2.5-flash-lite tiết kiệm quota.
+5. Mọi bảng và file Excel đều có nút/link mở thẳng ECP ("Vào phiên",
    "Xem ảnh", "Phiếu/Lệnh").
 
 --- 3. NẾU DÙNG CHO ĐƠN VỊ KHÁC ---
