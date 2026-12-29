@@ -1,6 +1,6 @@
 # Ho-tro-ECP (Bản phát hành)
 
-Kho phát hành chính thức cho người dùng tiện ích trình duyệt **Ho-tro-ECP** (mới nhất: **`v1.4.0`**).
+Kho phát hành chính thức cho người dùng tiện ích trình duyệt **Ho-tro-ECP** (mới nhất: **`v1.4.1`**).
 
 > Tải bản cài mới nhất tại: **https://github.com/lehoaidlbl/ho-tro-ecp-Releases/releases/latest**
 
@@ -8,7 +8,7 @@ Kho phát hành chính thức cho người dùng tiện ích trình duyệt **Ho
 
 ## 1. Cài đặt lần đầu (~30 giây)
 
-1. Tải file **`Ho-tro-ECP-v1.4.0.zip`** tại mục [Releases mới nhất](https://github.com/lehoaidlbl/ho-tro-ecp-Releases/releases/latest).
+1. Tải file **`Ho-tro-ECP-v1.4.1.zip`** tại mục [Releases mới nhất](https://github.com/lehoaidlbl/ho-tro-ecp-Releases/releases/latest).
 2. Giải nén vào một thư mục cố định trên máy (ví dụ: `D:\Ho-tro-ECP`). **Không xóa hoặc di chuyển thư mục này sau khi cài.**
 3. Mở trình duyệt:
    - **Google Chrome:** gõ `chrome://extensions`

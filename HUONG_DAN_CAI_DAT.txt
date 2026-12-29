@@ -1,6 +1,6 @@
 ﻿====================================================================
 HƯỚNG DẪN CÀI ĐẶT & SỬ DỤNG TIỆN ÍCH Ho-tro-ECP
-Phiên bản: v1.4.0
+Phiên bản: v1.4.1
 ====================================================================
 
 Extension chạy hoàn toàn trên trình duyệt (không cần cài Node.js,
@@ -30,12 +30,13 @@ trực quan đầy đủ (có màu nhãn, bảng giải thích và câu hỏi th
    - Trên từng dòng phiên hiển thị 4 chip màu PA • B1 • B2 • B3.
 3. Trang Ho-tro-ECP ưu tiên kiểm soát hình ảnh cả phiên (PA/B1/B2/B3),
    đưa 2 tab "TH số ngày điều động" và "CHTT" về cuối (file Excel giữ
-   nguyên mẫu 6 sheet). Hỗ trợ lọc nhanh "Hôm nay", kiểm soát quy tắc
-   QĐ 1488 (miễn trừ Phiên tuyên truyền, Hotline; tạm thời vẫn bắt buộc
-   ảnh LCT qua công tắc cấu hình).
+   nguyên mẫu 6 sheet). Hỗ trợ lọc nhanh "Hôm nay", ô chọn ngày tùy chọn
+   (kèm nút lùi/tới ‹ ›), kiểm soát quy tắc QĐ 1488 (miễn trừ Phiên tuyên
+   truyền, Hotline; tạm thời vẫn bắt buộc ảnh LCT qua công tắc cấu hình).
 4. Nút "Trực giám sát" bật theo dõi phiên hôm nay (3/5/10 phút) và cảnh
    báo Telegram (hỗ trợ lấy Chat ID vừa nhắn /start + cột 3 nhân sự).
-   Nút "Cấu hình AI" hỗ trợ preset gemini-2.5-flash-lite tiết kiệm quota.
+   Nút "Cấu hình AI" mặc định gemini-flash-lite-latest và có nút "Tải DS
+   model của Key" tự lọc bỏ model sinh ảnh & ngừng hỗ trợ.
 5. Mọi bảng và file Excel đều có nút/link mở thẳng ECP ("Vào phiên",
    "Xem ảnh", "Phiếu/Lệnh").
 
