@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Hướng dẫn sử dụng — Ho-tro-ECP (v1.4.2)</title>
+  <title>Hướng dẫn sử dụng — Ho-tro-ECP (v1.4.3)</title>
   <style>
     :root {
       --bg: #edf1f7;
@@ -407,7 +407,7 @@
       <div class="hero-top">
         <span class="logo-box" aria-hidden="true">⚡</span>
         <span class="pill">Tiện ích Chrome / Microsoft Edge</span>
-        <span class="pill">Phiên bản v1.4.2</span>
+        <span class="pill">Phiên bản v1.4.3</span>
         <span class="pill">Chạy trực tiếp trên máy (Offline mặc định)</span>
       </div>
       <h1>Hướng dẫn sử dụng — Ho-tro-ECP</h1>
@@ -421,220 +421,184 @@
   <main class="container">
     <nav class="toc" aria-label="Mục lục nhanh">
       <a href="#tinh-nang">1. Tính năng chính</a>
-      <a href="#cai-dat">2. Cài đặt (30 giây)</a>
-      <a href="#cach-dung">3. 3 cách sử dụng</a>
-      <a href="#trang-thai">4. Ý nghĩa màu &amp; nhãn</a>
-      <a href="#tuy-chinh">5. Đơn vị khác &amp; AI tùy chọn</a>
-      <a href="#bao-mat-faq">6. Bảo mật, FAQ &amp; Cập nhật</a>
+      <a href="#cach-dung">2. Hướng dẫn hằng ngày</a>
+      <a href="#trang-thai">3. Màu, nhãn &amp; QĐ 1488</a>
+      <a href="#cau-hinh-ai">4. Cấu hình AI &amp; Model</a>
+      <a href="#truc-telegram">5. Trực giám sát &amp; Telegram</a>
+      <a href="#bao-mat-faq">6. Cài đặt, Bảo mật &amp; FAQ</a>
     </nav>
 
     <section id="tinh-nang" class="section">
-      <h2 class="section-title"><span class="step-num">1</span>Tiện ích này làm được gì?</h2>
+      <h2 class="section-title"><span class="step-num">1</span>Tính năng chính của Ho-tro-ECP</h2>
       <div class="feature-grid">
         <div class="feature-card">
-          <strong>Tổng hợp người thực hiện &amp; CHTT</strong>
-          <span>Lấy đầy đủ danh sách từ nút <em>Cập nhật phiếu công tác (HTML)</em> cho LCT (gồm cả người mới chưa ký số PDF) và tự đọc PDF ký số cho PCT.</span>
+          <strong>Kiểm soát ảnh cả phiên (PA, B1, B2, B3)</strong>
+          <span>Tự kiểm đủ 4 nhóm ảnh theo quy định ECP &amp; <code>EVNNPC.AT/QyĐ.05</code> (QĐ 1488), tự phát hiện lỗi ảnh mờ, ảnh trùng, ngược giờ B2 &lt; B1 và cảnh báo <em>KHẨN</em>.</span>
         </div>
         <div class="feature-card amber">
-          <strong>Kiểm soát ảnh Phương án (CHTT &amp; NCP)</strong>
-          <span>Tự đọc ảnh trong mục <em>Hồ sơ phiên làm việc</em> của PCT để đối chiếu tên CHTT và NCP (nếu ảnh có ghi) với thông tin trên phiên.</span>
+          <strong>Kiểm soát ảnh PA &amp; Số người Bước 1</strong>
+          <span>Đối chiếu CHTT (NCP không bắt buộc) từ ảnh <em>Hồ sơ phiên làm việc</em>; đếm số người ảnh Bước 1 cho cả PCT &amp; LCT kèm khung ảnh đánh số <code>1, 2, 3...</code>.</span>
         </div>
         <div class="feature-card teal">
-          <strong>Kiểm soát ảnh cả phiên (PA, B1, B2, B3) &amp; QĐ 1488</strong>
-          <span>Tự kiểm đủ 4 nhóm ảnh theo quy định ECP &amp; <code>EVNNPC.AT/QyĐ.05</code> (miễn trừ Phiên tuyên truyền, Hotline; công tắc bắt buộc ảnh LCT mặc định bật), hỗ trợ chọn ngày tùy chọn và gợi ý model <code>gemini-flash-lite-latest</code> tiết kiệm quota.</span>
+          <strong>Trực giám sát hôm nay &amp; Telegram</strong>
+          <span>Theo dõi định kỳ chu kỳ 3 / 5 / 10 phút các phiên trong ngày và gửi cảnh báo tới nhóm Telegram hoặc nhắn riêng cho CHTT / NCP.</span>
         </div>
         <div class="feature-card emerald">
-          <strong>Trực giám sát hôm nay, Telegram &amp; Excel 6 sheet</strong>
-          <span>Theo dõi chu kỳ 3/5/10 phút kèm cảnh báo <em>KHẨN trước Bước 2</em>, nút lấy Chat ID vừa nhắn <code>/start</code>, hỗ trợ cột 3 Telegram trong nhân sự. Bố cục ưu tiên kiểm soát (đẩy <code>TH số ngày điều động</code> &amp; <code>CHTT</code> về cuối); file Excel giữ nguyên 100% mẫu gốc.</span>
+          <strong>Tổng hợp điều động, CHTT &amp; Excel 6 sheet</strong>
+          <span>Tự lấy danh sách từ <em>Cập nhật phiếu công tác (HTML)</em> cho LCT, tự đọc PDF ký số cho PCT và xuất Excel 6 sheet giữ nguyên mẫu gốc.</span>
         </div>
-      </div>
-    </section>
-
-    <section id="cai-dat" class="section">
-      <h2 class="section-title"><span class="step-num">2</span>Cài đặt nhanh trong 30 giây (Chrome / Microsoft Edge)</h2>
-      <ol class="steps-list">
-        <div>
-          <strong>Giải nén file <code>.zip</code></strong> vào một thư mục cố định trên máy (ví dụ: <code>D:\Ho-tro-ECP</code>).
-        </div>
-        <div>
-          Mở trình duyệt và gõ vào thanh địa chỉ:<br />
-          • Google Chrome: <code>chrome://extensions</code> &nbsp;&nbsp;|&nbsp;&nbsp; Microsoft Edge: <code>edge://extensions</code>
-        </div>
-        <div>
-          Bật công tắc <strong>Developer mode</strong> (<em>Chế độ dành cho nhà phát triển</em>) ở góc trên bên phải (Chrome) hoặc thanh bên trái (Edge).
-        </div>
-        <div>
-          Nhấn nút <strong>Load unpacked</strong> (<em>Tải tiện ích đã giải nén</em>).
-        </div>
-        <div>
-          Chọn đúng thư mục <strong><code>extension</code></strong> bên trong thư mục vừa giải nén (nơi có chứa file <code>manifest.json</code>). Biểu tượng tia sét xanh sẽ xuất hiện trên thanh tiện ích!
-        </div>
-      </ol>
-      <div class="callout warn">
-        <strong>Lưu ý quan trọng:</strong> Sau khi cài xong, <strong>không xóa hoặc di chuyển</strong> thư mục <code>D:\Ho-tro-ECP</code>. Nếu xóa/di chuyển, trình duyệt sẽ không tìm thấy tiện ích.
       </div>
     </section>
 
     <section id="cach-dung" class="section">
-      <h2 class="section-title"><span class="step-num">3</span>Ba cách dùng hằng ngày</h2>
-      <p>Trước khi chạy, hãy đăng nhập hệ thống ECP tại <code>https://at.npc.com.vn:8094/Admin/PhienLV/Index</code>.</p>
+      <h2 class="section-title"><span class="step-num">2</span>Hướng dẫn sử dụng hằng ngày</h2>
+      <p>Trước khi dùng, hãy đăng nhập hệ thống ECP tại <code>https://at.npc.com.vn:8094/Admin/PhienLV/Index</code>.</p>
 
-      <h3>A. Tổng hợp toàn bộ &amp; Xuất Excel 6 sheet</h3>
+      <h3>A. Kiểm soát nhanh ngay trên màn hình ECP</h3>
+      <ul>
+        <li>Cạnh nút <strong>Báo cáo</strong> trên ECP có cụm nút gọn: <code>Kiểm ảnh: [PA] [B1] [B2] [B3] [Cả phiên]</code> + <span class="btn-mock btn-mock-blue">Mở trang Ho-tro-ECP</span> + nút <span class="btn-mock btn-mock-light">?</span> (mở nhanh hướng dẫn này).</li>
+        <li>Trên từng dòng phiên sẽ hiển thị 4 chip màu <code>PA</code> • <code>B1</code> • <code>B2</code> • <code>B3</code>. Bấm trực tiếp vào bất kỳ chip nào để mở hộp thoại xem chi tiết từng tiêu chí lỗi, ảnh đánh số, <strong>sao chép tin nhắn Zalo/SMS</strong> hoặc <strong>gửi Telegram</strong>.</li>
+      </ul>
+
+      <h3>B. Dùng đầy đủ trên trang Ho-tro-ECP (bố cục 3 hàng gọn gàng)</h3>
       <ol>
-        <li>Nhấn nút <span class="btn-mock btn-mock-blue">Mở trang Ho-tro-ECP</span> ngay trên thanh công cụ ECP (cạnh nút Báo cáo), hoặc bấm vào biểu tượng tiện ích trên trình duyệt (tự nạp sẵn bộ lọc mà không tự quét ép buộc).</li>
-        <li>Chọn khoảng thời gian bằng nút nhanh (<strong>Tháng này / Tháng trước / Quý này / Cả năm</strong>), ô chọn tháng, hoặc <strong>Từ ngày → Đến ngày</strong>. Chọn Đơn vị / Tổ đội nếu cần.</li>
-        <li>Nhấn <span class="btn-mock btn-mock-blue">Tổng hợp điều động &amp; CHTT</span> để lấy danh sách người thực hiện và chấm công CHTT cho báo cáo Excel.</li>
-        <li>Xem trước đủ 6 tab (bấm <span class="btn-mock btn-mock-light">Vào phiên</span>, <span class="btn-mock btn-mock-light">Xem ảnh</span>, <span class="btn-mock btn-mock-light">Phiếu/Lệnh</span> ở cuối mỗi dòng để mở thẳng ECP), rồi nhấn <span class="btn-mock btn-mock-green">Xuất Excel (.xlsx)</span>.</li>
+        <li><strong>Hàng 1 — Thời gian:</strong> chọn nhanh (<strong>Hôm nay / Tháng này / Tháng trước / Quý này / Cả năm</strong>), chọn đúng 1 ngày tùy chọn bằng nút <code>‹</code> / lịch / <code>›</code>, chọn tháng hoặc nhập khoảng <strong>Từ ngày → Đến ngày</strong>.</li>
+        <li><strong>Hàng 2 — Bộ lọc:</strong> chọn <strong>Đơn vị</strong>, <strong>Phòng ban / Tổ đội</strong>, <strong>Trạng thái phiên</strong> (mặc định <code>Tất cả</code> để không bỏ sót phiên <code>Đã duyệt</code> trong ngày; chọn <code>Đã xong</code> khi chốt công cuối tháng), <strong>Tính chất phiên</strong>, từ khóa và tốc độ quét.</li>
+        <li><strong>Hàng 3 — Hành động &amp; tùy chọn:</strong>
+          <ul>
+            <li><span class="btn-mock btn-mock-blue">Tổng kiểm cả phiên</span> hoặc các nút riêng <span class="btn-mock btn-mock-light">Ảnh PA</span> <span class="btn-mock btn-mock-light">Ảnh B1</span> <span class="btn-mock btn-mock-light">Ảnh B2</span> <span class="btn-mock btn-mock-light">Ảnh B3</span> — chạy độc lập theo bộ lọc, <strong>không cần tổng hợp công trước</strong>.</li>
+            <li><span class="btn-mock btn-mock-light">Tổng hợp điều động &amp; CHTT</span> — quét toàn bộ người thực hiện (ưu tiên HTML cho LCT, tự đọc PDF ký số cho PCT) để lập đủ 6 tab và mở nút <span class="btn-mock btn-mock-green">Xuất Excel (.xlsx)</span>.</li>
+            <li>Tùy chọn duy nhất chưa tích sẵn: <code>Bổ sung giờ vào/ra từ PDF</code> (chỉ bật khi cần đọc thêm giờ vào/ra từ PDF ký số của LCT, sẽ chậm hơn).</li>
+          </ul>
+        </li>
       </ol>
 
-      <h3>B. Chạy riêng Kiểm soát ảnh Phương án (không cần tổng hợp trước)</h3>
-      <ul>
-        <li>Trên trang tổng hợp: chọn tháng/đơn vị → nhấn <span class="btn-mock btn-mock-amber">Kiểm soát ảnh Phương án</span>.</li>
-        <li>Hoặc ngay trên bảng Danh sách phiên ECP: nhấn nút <span class="btn-mock btn-mock-amber">Kiểm soát ảnh Phương án</span> ở thanh công cụ (chạy cho tất cả PCT đang hiển thị) hoặc nút <strong>Kiểm tra ảnh PA</strong> trên từng dòng phiên.</li>
-      </ul>
-
-      <h3>C. Chạy riêng Kiểm soát người ảnh Bước 1 (cả PCT &amp; LCT, không cần tổng hợp trước)</h3>
-      <ul>
-        <li>Trên trang tổng hợp: chọn tháng/đơn vị → nhấn <span class="btn-mock btn-mock-teal">Kiểm soát người Bước 1</span>.</li>
-        <li>Hoặc ngay trên bảng Danh sách phiên ECP: nhấn nút <span class="btn-mock btn-mock-teal">Kiểm soát người Bước 1</span> ở thanh công cụ (chạy cho tất cả phiên PCT &amp; LCT đang hiển thị) hoặc nút <strong>Kiểm tra Bước 1</strong> trên từng dòng phiên.</li>
-        <li>Nhấn trực tiếp vào nhãn kết quả màu (xanh/đỏ/vàng) để mở hộp thoại xem ảnh đã đánh số <code>1, 2, 3...</code> và danh sách ảnh gửi trùng/ảnh bị loại.</li>
-      </ul>
-
       <div class="callout ok">
-        <strong>Mẹo nhanh:</strong> Ba công tắc phía trên bảng (<em>Phiên nhà thầu → Người cho phép</em>, <em>Bỏ qua T7, CN</em>, <em>Tự động quét toàn bộ nhân sự</em>) bật/tắt có hiệu lực <strong>tức thì</strong> mà không cần quét lại ECP.
+        <strong>Mẹo nhanh:</strong> Ba công tắc quy tắc chấm công (<em>Phiên nhà thầu → Người cho phép</em>, <em>Bỏ qua T7, CN</em>, <em>Tự động quét toàn bộ nhân sự</em>) nằm ở phía trên 2 tab <code>TH số ngày điều động</code> &amp; <code>CHTT</code>, bật/tắt có hiệu lực <strong>tức thì</strong> không cần quét lại ECP.
       </div>
     </section>
 
     <section id="trang-thai" class="section">
-      <h2 class="section-title"><span class="step-num">4</span>Ý nghĩa màu sắc &amp; nhãn trạng thái</h2>
+      <h2 class="section-title"><span class="step-num">3</span>Ý nghĩa màu sắc, nhãn &amp; quy tắc QĐ 1488</h2>
 
-      <h3>Kiểm soát ảnh Phương án (nhóm ảnh “Hồ sơ phiên làm việc” của PCT)</h3>
-      <div class="callout ok">
-        <strong>Quy tắc quan trọng:</strong> Tên <strong>CHTT</strong> trong ảnh là bắt buộc để đối chiếu. Tên <strong>Người cho phép (NCP)</strong> <u>không bắt buộc</u> phải có trong BBKSHT hoặc ảnh Phương án — nếu ảnh không ghi NCP mà CHTT khớp thì vẫn tính <span class="badge badge-ok">✓ Khớp PA</span>. Tiện ích chỉ báo đỏ <span class="badge badge-danger">⚠ Lệch PA</span> khi ảnh <em>có</em> ghi tên NCP nhưng khác với trên phiên.
-      </div>
-      <table>
-        <thead>
-          <tr>
-            <th style="width: 210px;">Nhãn hiển thị</th>
-            <th>Ý nghĩa &amp; việc cần làm</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td><span class="badge badge-ok">✓ Khớp PA</span></td>
-            <td>CHTT trong ảnh trùng khớp với phiên (NCP khớp, hoặc ảnh không ghi NCP — không bắt buộc).</td>
-          </tr>
-          <tr>
-            <td><span class="badge badge-danger">⚠ Lệch PA</span></td>
-            <td>Tên CHTT (hoặc tên NCP khi ảnh có ghi) không trùng với trên phiên. Nhấn vào nhãn để xem so sánh và mở ảnh đối chiếu.</td>
-          </tr>
-          <tr>
-            <td><span class="badge badge-warn">! Chưa thấy tên CHTT</span></td>
-            <td>Đã đọc ảnh Hồ sơ phiên nhưng chưa thấy ghi tên CHTT để đối chiếu.</td>
-          </tr>
-          <tr>
-            <td><span class="badge badge-warn">! Chưa có ảnh PA</span></td>
-            <td>Phiên chưa tải ảnh nào vào nhóm <em>Hồ sơ phiên làm việc</em>.</td>
-          </tr>
-          <tr>
-            <td><span class="badge badge-manual">👁 Cần xem tay</span></td>
-            <td>Ảnh mờ, chữ viết tay hoặc lỗi tải từ máy chủ ảnh — mở ảnh kiểm tra thủ công.</td>
-          </tr>
-        </tbody>
-      </table>
-
-      <h3>Kiểm soát số người trong ảnh hiện trường Bước 1 (cả PCT &amp; LCT)</h3>
-      <p>Số người chuẩn của phiên (<code>N</code>) <strong>đã bao gồm CHTT</strong>: với <strong>PCT</strong> ưu tiên lấy từ <em>Danh sách thực tế Mục 4 PDF</em> → <em>Số lượng khai báo Mục 1.3</em>; với <strong>LCT</strong> ưu tiên lấy từ <em>Danh sách thực tế Mục 1.2</em> → <em>Số lượng khai báo (LCT)</em>. Tiện ích tự động chia theo 3 nhánh:</p>
+      <h3>Kết luận phiên &amp; thứ tự ưu tiên</h3>
       <ul>
-        <li><strong>Nội bộ ký số:</strong> khử trùng ảnh gửi lặp, đếm ảnh đơn đứng quay mặt ra camera. Đủ <code>= N</code> người là Đạt.</li>
-        <li><strong>Nội bộ phiếu/lệnh giấy &amp; Nhà thầu ngoài:</strong> đếm số người trong ảnh nhóm đông nhất (không phụ thuộc đồng phục áo cam điện lực). Với <code>N ≥ 2</code>, đạt khi <code>N - 1 ≤ số người ≤ N</code> (cho phép trừ 1 người cầm máy chụp). Với <code>N = 1</code>, bắt buộc thấy đủ 1 người.</li>
+        <li><span class="badge badge-danger">KHẨN</span> Phiên bị lỗi ở <strong>Bước 1</strong> nhưng đã phát sinh ảnh <strong>Bước 2</strong> (cần nhắc CHTT/NCP dừng kiểm tra ngay).</li>
+        <li><span class="badge badge-danger">Không đạt</span> Có ít nhất 1 tiêu chí bắt buộc bị lỗi (thiếu ảnh, thiếu người, lệch CHTT, ngược trình tự giờ...).</li>
+        <li><span class="badge badge-manual">Cần xem tay</span> Chế độ chạy trên máy chưa đọc được nội dung ảnh/chữ viết tay hoặc có ảnh mờ cần người kiểm tra xác nhận.</li>
+        <li><span class="badge badge-ok">Đạt</span> Tất cả tiêu chí kiểm tra đều hợp lệ.</li>
       </ul>
+
+      <h3>Ảnh Phương án (nhóm “Hồ sơ phiên làm việc” của PCT)</h3>
+      <div class="callout ok">
+        <strong>Quy tắc quan trọng:</strong> Tên <strong>CHTT</strong> là bắt buộc để đối chiếu. Tên <strong>Người cho phép (NCP)</strong> <u>không bắt buộc</u> phải có trên BBKSHT hoặc ảnh Phương án — nếu ảnh không ghi NCP mà CHTT khớp vẫn tính <span class="badge badge-ok">✓ Khớp PA</span>. Chỉ báo đỏ <span class="badge badge-danger">⚠ Lệch PA</span> khi ảnh <em>có</em> ghi tên NCP nhưng khác với trên phiên.
+      </div>
+
+      <h3>Số người thực tế ở Ảnh Bước 1 (cả PCT &amp; LCT)</h3>
+      <p>Mốc chuẩn <code>N</code> <strong>đã bao gồm CHTT</strong> (PCT: <em>Mục 4 PDF → Mục 1.3</em>; LCT: <em>Mục 1.2 → Số khai báo LCT</em>):</p>
+      <ul>
+        <li><strong>Nội bộ ký số:</strong> khử trùng ảnh tải lặp, đếm ảnh đơn quay mặt ra; đủ <code>= N</code> là Đạt. Khi bật AI (chế độ Kết hợp/AI), tiện ích tự cắt <strong>ảnh phóng to cận mặt</strong> và chỉ so đặc điểm khuôn mặt (không gom nhầm do anh em cùng mặc áo cam/mũ trắng EVN đứng 1 vị trí).</li>
+        <li><strong>Nội bộ phiếu/lệnh giấy &amp; Nhà thầu ngoài:</strong> đếm số người trong ảnh nhóm đông nhất (không phụ thuộc áo cam). Với <code>N ≥ 2</code>, đạt khi <code>N - 1 ≤ số người ≤ N</code> (trừ 1 người chụp). Với <code>N = 1</code>, bắt buộc thấy đủ 1 người.</li>
+      </ul>
+
+      <h3>Ảnh B2, B3 &amp; miễn trừ theo QĐ 1488</h3>
+      <ul>
+        <li>Kiểm tra đủ ảnh theo từng bước, độ nét, ảnh trùng lặp và trình tự thời gian (<code>B1 ≤ B2 ≤ B3</code>).</li>
+        <li>Tự nhận diện miễn trừ cho <strong>Phiên tuyên truyền</strong> và <strong>Đội Hotline</strong>. Phiên <strong>LCT</strong> mặc định vẫn bật công tắc bắt buộc ảnh (có thể tắt trong hộp thoại <strong>Trực giám sát</strong>).</li>
+      </ul>
+    </section>
+
+    <section id="cau-hinh-ai" class="section">
+      <h2 class="section-title"><span class="step-num">4</span>Cấu hình AI đọc ảnh (API Key — không bắt buộc)</h2>
+      <p>Mặc định tiện ích chạy <strong>100% trên máy</strong> (miễn phí, bảo mật tuyệt đối, không gửi ảnh ra ngoài). Khi cần đọc chữ viết tay, ảnh chụp nghiêng, soi bố cục BPAT/cắt điện/nối đất hoặc gom ảnh chụp lặp ở Bước 1, nhấn nút <strong>Cấu hình AI</strong> trên thanh tiêu đề.</p>
+
+      <ol>
+        <li>Chọn chế độ <strong>Kết hợp</strong> (ưu tiên đọc trên máy trước, gọi AI khi cần — tiết kiệm quota) hoặc <strong>Dùng AI đọc ảnh trực tiếp</strong>.</li>
+        <li>Lấy API Key Google Gemini miễn phí tại <code>aistudio.google.com/apikey</code> (hoặc OpenAI tại <code>platform.openai.com/api-keys</code>) rồi dán vào ô <strong>API Key</strong>. <em>Lưu ý: không dùng mật khẩu tài khoản web; dữ liệu Free Tier có thể được Google dùng cải thiện mô hình.</em></li>
+        <li>Nhấn <strong>Tải DS model của Key</strong> để lấy đúng danh sách model còn hoạt động (tiện ích tự lọc bỏ model sinh ảnh <code>-image</code> và model đã ngừng hỗ trợ như <code>gemini-2.5-flash</code>).</li>
+        <li>Nhấn <strong>Kiểm tra kết nối AI</strong> → thấy báo xanh là bấm <strong>Lưu cấu hình AI</strong>.</li>
+      </ol>
+
       <table>
         <thead>
           <tr>
-            <th style="width: 210px;">Nhãn hiển thị</th>
-            <th>Ý nghĩa &amp; việc cần làm</th>
+            <th style="width: 240px;">Nhu cầu</th>
+            <th style="width: 240px;">Model khuyến nghị</th>
+            <th>Ghi chú</th>
           </tr>
         </thead>
         <tbody>
           <tr>
-            <td><span class="badge badge-ok">✓ Đủ X/N</span></td>
-            <td>Đủ số người theo quy tắc của phiên (nhánh ảnh nhóm chấp nhận <code>N - 1</code> vì trừ 1 người chụp).</td>
+            <td><strong>Dùng hằng ngày (khuyên dùng)</strong></td>
+            <td><code>gemini-flash-lite-latest</code></td>
+            <td>Nhanh, quota Free Tier cao nhất, tự trỏ bản Lite mới nhất.</td>
           </tr>
           <tr>
-            <td><span class="badge badge-danger">⚠ Thiếu X/N</span></td>
-            <td>Ít người hơn số người yêu cầu — nhấn vào nhãn hoặc nút <strong>Xem ảnh</strong> để kiểm tra lại.</td>
+            <td><strong>Dùng ổn định (ghim phiên bản)</strong></td>
+            <td><code>gemini-3.5-flash-lite</code></td>
+            <td>Ổn định khi muốn cố định 1 phiên bản cụ thể.</td>
           </tr>
           <tr>
-            <td><span class="badge badge-danger">⚠ Dư X/N</span></td>
-            <td>(Nhánh ký số) Có nhiều ảnh đơn hơn <code>N</code>. Thường do 1 người chụp lặp nhiều ảnh khi chạy ở chế độ đọc trên máy — xem ảnh hoặc bật AI tùy chọn để tự gom người trùng.</td>
-          </tr>
-          <tr>
-            <td><span class="badge badge-danger">⚠ Thừa X/N</span></td>
-            <td>(Nhánh ảnh nhóm) Ảnh nhóm đông nhất có nhiều người hơn số người ghi trong phiên.</td>
-          </tr>
-          <tr>
-            <td><span class="badge badge-warn">! Chưa có ảnh Bước 1</span></td>
-            <td>Phiên chưa tải ảnh nào vào nhóm <em>Bước 1: Chuẩn bị, BPAT hiện trường</em>.</td>
-          </tr>
-          <tr>
-            <td><span class="badge badge-manual">👁 Chưa rõ số người</span></td>
-            <td>Cả danh sách thực tế Mục 4 và số khai báo Mục 1.3 đều trống, chưa có mốc để so sánh.</td>
+            <td><strong>Soi ảnh khó / nhiều chi tiết</strong></td>
+            <td><code>gemini-flash-latest</code> / <code>gemini-3.5-flash</code></td>
+            <td>Chính xác hơn nhưng tốn quota hơn bản Lite.</td>
           </tr>
         </tbody>
       </table>
     </section>
 
-    <section id="tuy-chinh" class="section">
-      <h2 class="section-title"><span class="step-num">5</span>Dùng cho đơn vị khác &amp; Bật AI đọc ảnh (tùy chọn)</h2>
-      <ul>
-        <li><strong>Không bắt buộc nhập tay danh sách nhân sự:</strong> mặc định công tắc <em>Tự động quét toàn bộ nhân sự</em> đã bật sẵn, tiện ích tự đồng bộ danh bạ từ ECP cho đúng đơn vị bạn chọn.</li>
-        <li><strong>Đổi tên Công ty / Đơn vị / người ký Excel:</strong> nhấn nút <strong>Cấu hình đơn vị</strong> ở góc trên bên phải → sửa thông tin → nhấn <strong>Lưu &amp; Áp dụng</strong>. Nếu muốn giữ khung nhân sự cố định (hiện cả người có 0 ngày), tắt công tắc tự động và nhấn <strong>Tải từ ECP</strong> để nạp danh sách 1 bấm.</li>
-        <li><strong>Bật AI đọc ảnh (không bắt buộc):</strong> mặc định tiện ích đọc ảnh 100% trên máy (miễn phí, bảo mật). Nếu đơn vị thường có ảnh chụp nghiêng, chữ viết tay, hoặc muốn tự gom nhóm 1 người chụp lặp nhiều ảnh ở Bước 1, nhấn nút <strong>Cấu hình AI</strong> ngay trên thanh tiêu đề (có nhãn trạng thái <code>Trên máy</code> / <code>Gemini ✓</code> / <code>OpenAI ✓</code>) → chọn chế độ <em>Kết hợp</em> hoặc <em>Dùng AI đọc ảnh trực tiếp</em> và dán API Key <strong>Google Gemini</strong> (<code>aistudio.google.com/apikey</code>) hoặc <strong>OpenAI</strong> (<code>platform.openai.com/api-keys</code>) riêng của bạn (không dùng mật khẩu tài khoản web).</li>
-      </ul>
+    <section id="truc-telegram" class="section">
+      <h2 class="section-title"><span class="step-num">5</span>Trực giám sát phiên hôm nay &amp; Cảnh báo Telegram</h2>
+      <p>Nhấn nút <strong>Trực giám sát</strong> trên thanh tiêu đề để tự động kiểm tra các phiên làm việc trong ngày theo chu kỳ <strong>3 / 5 / 10 phút</strong>:</p>
+      <ol>
+        <li>Tạo bot miễn phí qua <code>@BotFather</code> trên Telegram để lấy <strong>Bot Token</strong> và dán vào ô cấu hình.</li>
+        <li>Thêm bot vào nhóm điều hành (hoặc chat riêng với bot), gửi lệnh <code>/start</code>, rồi quay lại tiện ích bấm nút lấy nhanh <strong>Chat ID</strong> để điền <strong>Group Chat ID</strong>.</li>
+        <li><em>Tùy chọn nhắn riêng CHTT / NCP:</em> vào <strong>Cấu hình đơn vị &amp; Nhân sự</strong> và nhập theo mẫu 3 cột <code>Họ và tên | Chức danh | Telegram Chat ID</code>.</li>
+        <li>Nhấn <strong>Kiểm tra Bot</strong> để thử gửi tin nhắn, bật công tắc <strong>Bật trực giám sát</strong> và nhấn <strong>Lưu cấu hình</strong>. Tiện ích chỉ gửi cảnh báo khi có lỗi mới/thay đổi (chống spam lặp).</li>
+      </ol>
     </section>
 
     <section id="bao-mat-faq" class="section">
-      <h2 class="section-title"><span class="step-num">6</span>Bảo mật, Câu hỏi thường gặp &amp; Cập nhật bản mới</h2>
-      <div class="callout teal">
-        <strong>Cam kết bảo mật:</strong> Tiện ích <strong>không thu thập, không lưu mật khẩu hay cookie ECP</strong>. Toàn bộ quá trình quét dữ liệu, đọc chữ trên ảnh Phương án và đếm người Bước 1 mặc định chạy <strong>100% trên máy của bạn</strong>. Ảnh chỉ được gửi tới API AI khi chính bạn chủ động nhập API key và bật chế độ AI.
+      <h2 class="section-title"><span class="step-num">6</span>Cài đặt, Bảo mật, FAQ &amp; Cập nhật tự động 1 bấm</h2>
+
+      <div id="cai-dat" class="callout teal">
+        <strong>Cam kết bảo mật:</strong> Tiện ích <strong>không thu thập, không lưu mật khẩu hay cookie ECP</strong>. Toàn bộ dữ liệu và API Key chỉ lưu cục bộ trong trình duyệt trên máy của bạn.
       </div>
 
       <div class="faq-item">
-        <div class="faq-q">1. Tại sao bấm chạy lại báo chưa đăng nhập hoặc hết phiên?</div>
-        <div>Bạn cần đang đăng nhập ECP trên cùng trình duyệt đó. Mở tab <code>https://at.npc.com.vn:8094/Admin/PhienLV/Index</code>, đăng nhập lại rồi bấm chạy.</div>
+        <div class="faq-q">1. Cài đặt lần đầu hoặc chuyển sang máy khác?</div>
+        <div>Giải nén file <code>.zip</code> vào thư mục cố định (ví dụ: <code>D:\Ho-tro-ECP</code>, <strong>không xóa/di chuyển</strong> sau khi cài) → mở <code>chrome://extensions</code> (hoặc <code>edge://extensions</code>) → bật <strong>Developer mode</strong> → <strong>Load unpacked</strong> → chọn thư mục <strong><code>extension</code></strong>.</div>
       </div>
 
       <div class="faq-item">
-        <div class="faq-q">2. File Excel xuất ra có giữ nguyên mẫu không?</div>
-        <div>Có. Hai sheet đầu là <code>TH số ngày điều động</code> và <code>CHTT</code> giữ nguyên hoàn toàn định dạng, công thức <code>COUNTA</code>/<code>SUM</code>, cột Thứ 7/CN tô vàng và chân chữ ký. Bốn sheet còn lại cung cấp chi tiết phiên, chi tiết từng người, thống kê cá nhân và danh sách cảnh báo kèm link mở thẳng phiên và ảnh trên ECP.</div>
+        <div class="faq-q">2. Dùng cho đơn vị khác có cần nhập tay danh sách nhân viên không?</div>
+        <div>Không bắt buộc. Mặc định công tắc <em>Tự động quét toàn bộ nhân sự</em> đã bật sẵn. Bạn chỉ cần mở <strong>Cấu hình đơn vị &amp; Nhân sự</strong> để đổi tên Công ty / Đơn vị / người ký Excel (hoặc bấm <strong>Tải từ ECP</strong> nếu muốn giữ khung cố định kể cả người có 0 ngày).</div>
       </div>
 
       <div class="faq-item">
         <div class="faq-q">3. Đã thay ảnh mới trên ECP nhưng tiện ích vẫn hiện kết quả cũ?</div>
-        <div>Do tiện ích lưu tạm (cache) để các lần quét sau chạy nhanh. Nhấn vào nhãn kết quả của phiên đó rồi chọn <strong>Quét lại ảnh phiên này</strong> / <strong>Kiểm lại phiên này</strong>, hoặc nhấn <strong>Cấu hình AI</strong> trên thanh tiêu đề → <strong>Xóa cache</strong> để quét mới toàn bộ.</div>
+        <div>Nhấn vào chip/nhãn của phiên đó → chọn <strong>Quét lại bước này</strong> / <strong>Quét lại ảnh phiên này</strong>, hoặc mở <strong>Cấu hình AI</strong> → nhấn <strong>Xóa cache</strong> để quét mới toàn bộ.</div>
       </div>
 
       <div class="faq-item">
-        <div class="faq-q">4. Tiện ích báo có bản mới thì cập nhật thế nào?</div>
+        <div class="faq-q">4. Báo "Chưa đăng nhập ECP / phiên hết hạn"?</div>
+        <div>Mở tab <code>https://at.npc.com.vn:8094/Admin/PhienLV/Index</code>, đăng nhập lại rồi quay lại bấm chạy.</div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q">5. Tiện ích báo có bản mới thì cập nhật thế nào?</div>
         <div>
-          <strong>Cập nhật tự động 1 bấm ngay trên thông báo (không cần mở thư mục, không mất cấu hình hay API Key):</strong>
           <ol style="margin:6px 0 6px 18px;padding:0;line-height:1.55;">
-            <li><strong>Chỉ làm đúng 1 lần đầu (không cần quyền Admin):</strong> nháy đúp <strong><code>CaiDat-CapNhatTuDong.bat</code></strong> trong thư mục cài (hoặc bấm nút <strong>Tải file kích hoạt 1 lần</strong> ngay trong hộp thoại Cập nhật của <code>Ho-tro-ECP</code>).</li>
-            <li><strong>Từ các bản sau mãi mãi:</strong> bấm nút <strong>Cập nhật ngay</strong> ngay trên thông báo — tiện ích tự tải, tự giải nén đè và tự khởi động lại + tải lại tab ECP.</li>
+            <li><strong>Kích hoạt 1 lần duy nhất (không cần Admin):</strong> nháy đúp <code>CaiDat-CapNhatTuDong.bat</code> trong thư mục cài (hoặc bấm <strong>Tải file kích hoạt 1 lần</strong> trong hộp thoại Cập nhật).</li>
+            <li><strong>Từ đó về sau mãi mãi:</strong> khi thấy thông báo <strong>Có bản mới</strong>, chỉ cần bấm <strong>Cập nhật ngay</strong> — tiện ích tự tải, giải nén đè (có sao lưu rollback) và tự khởi động lại, giữ nguyên 100% cấu hình &amp; API Key.</li>
           </ol>
-          Nếu chưa muốn kích hoạt, bạn vẫn có thể chạy dự phòng <code>CapNhat-ECP.bat</code> rồi bấm ↻ và F5.
+          <em>Dự phòng thủ công:</em> chạy <code>CapNhat-ECP.bat</code> trong thư mục cài → bấm ↻ trên trang tiện ích → nhấn F5.
         </div>
-      </div>
-
-      <div class="faq-item">
-        <div class="faq-q">5. Gặp lỗi hoặc kết quả đếm chưa sát thực tế khi dùng thử?</div>
-        <div>Hãy chụp lại màn hình kèm <strong>ID phiên</strong> (hoặc số phiếu/lệnh), mô tả ngắn trường hợp gặp phải và gửi lại cho người phụ trách để hiệu chỉnh thêm.</div>
       </div>
     </section>
 
     <div class="footer">
-      Ho-tro-ECP &nbsp;•&nbsp; Phiên bản v1.4.2 &nbsp;•&nbsp; Tài liệu hướng dẫn offline (có thể in hoặc lưu PDF bằng <code>Ctrl + P</code>)
+      Ho-tro-ECP &nbsp;•&nbsp; Phiên bản v1.4.3 &nbsp;•&nbsp; Tài liệu hướng dẫn tích hợp sẵn (có thể bấm <strong>Mở toàn trang</strong> để in / lưu PDF bằng <code>Ctrl + P</code>)
     </div>
   </main>
 </body>
