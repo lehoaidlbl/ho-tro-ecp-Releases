@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Hướng dẫn sử dụng — Ho-tro-ECP (v1.4.3)</title>
+  <title>Hướng dẫn sử dụng — Ho-tro-ECP (v1.4.4)</title>
   <style>
     :root {
       --bg: #edf1f7;
@@ -407,7 +407,7 @@
       <div class="hero-top">
         <span class="logo-box" aria-hidden="true">⚡</span>
         <span class="pill">Tiện ích Chrome / Microsoft Edge</span>
-        <span class="pill">Phiên bản v1.4.3</span>
+        <span class="pill">Phiên bản v1.4.4</span>
         <span class="pill">Chạy trực tiếp trên máy (Offline mặc định)</span>
       </div>
       <h1>Hướng dẫn sử dụng — Ho-tro-ECP</h1>
@@ -466,9 +466,9 @@
         <li><strong>Hàng 2 — Bộ lọc:</strong> chọn <strong>Đơn vị</strong>, <strong>Phòng ban / Tổ đội</strong>, <strong>Trạng thái phiên</strong> (mặc định <code>Tất cả</code> để không bỏ sót phiên <code>Đã duyệt</code> trong ngày; chọn <code>Đã xong</code> khi chốt công cuối tháng), <strong>Tính chất phiên</strong>, từ khóa và tốc độ quét.</li>
         <li><strong>Hàng 3 — Hành động &amp; tùy chọn:</strong>
           <ul>
-            <li><span class="btn-mock btn-mock-blue">Tổng kiểm cả phiên</span> hoặc các nút riêng <span class="btn-mock btn-mock-light">Ảnh PA</span> <span class="btn-mock btn-mock-light">Ảnh B1</span> <span class="btn-mock btn-mock-light">Ảnh B2</span> <span class="btn-mock btn-mock-light">Ảnh B3</span> — chạy độc lập theo bộ lọc, <strong>không cần tổng hợp công trước</strong>.</li>
+            <li><span class="btn-mock btn-mock-blue">Tổng kiểm cả phiên</span> hoặc các nút riêng <span class="btn-mock btn-mock-light">Ảnh PA</span> <span class="btn-mock btn-mock-light">Ảnh B1</span> <span class="btn-mock btn-mock-light">Ảnh B2</span> <span class="btn-mock btn-mock-light">Ảnh B3</span> — chạy độc lập theo bộ lọc, <strong>không cần tổng hợp công trước</strong> (mặc định ưu tiên kiểm soát <strong>PCT</strong>, tự phân biệt <em>có cắt điện</em> vs <em>không cắt điện</em>).</li>
             <li><span class="btn-mock btn-mock-light">Tổng hợp điều động &amp; CHTT</span> — quét toàn bộ người thực hiện (ưu tiên HTML cho LCT, tự đọc PDF ký số cho PCT) để lập đủ 6 tab và mở nút <span class="btn-mock btn-mock-green">Xuất Excel (.xlsx)</span>.</li>
-            <li>Tùy chọn duy nhất chưa tích sẵn: <code>Bổ sung giờ vào/ra từ PDF</code> (chỉ bật khi cần đọc thêm giờ vào/ra từ PDF ký số của LCT, sẽ chậm hơn).</li>
+            <li>Hai tùy chọn chưa tích sẵn: <code>Kiểm soát thêm LCT</code> (bật khi muốn kiểm soát bổ sung ảnh cho phiên LCT — cũng đồng bộ với ô <code>+LCT</code> trên thanh ECP) và <code>Bổ sung giờ vào/ra từ PDF</code> (chỉ bật khi cần đọc thêm giờ vào/ra từ PDF ký số của LCT, sẽ chậm hơn).</li>
           </ul>
         </li>
       </ol>
@@ -504,7 +504,7 @@
       <h3>Ảnh B2, B3 &amp; miễn trừ theo QĐ 1488</h3>
       <ul>
         <li>Kiểm tra đủ ảnh theo từng bước, độ nét, ảnh trùng lặp và trình tự thời gian (<code>B1 ≤ B2 ≤ B3</code>).</li>
-        <li>Tự nhận diện miễn trừ cho <strong>Phiên tuyên truyền</strong> và <strong>Đội Hotline</strong>. Phiên <strong>LCT</strong> mặc định vẫn bật công tắc bắt buộc ảnh (có thể tắt trong hộp thoại <strong>Trực giám sát</strong>).</li>
+        <li>Tự nhận diện miễn trừ cho <strong>Phiên tuyên truyền</strong> và <strong>Đội Hotline</strong>. Kiểm soát ảnh mặc định <strong>ưu tiên PCT</strong> (tự phân biệt <em>PCT có cắt điện</em> và <em>PCT không cắt điện</em>); phiên <strong>LCT</strong> là tùy chọn bổ sung (tích <code>Kiểm soát thêm LCT</code>, ô <code>+LCT</code> trên ECP hoặc bật trong hộp thoại <strong>Trực giám sát</strong>).</li>
       </ul>
     </section>
 
@@ -545,6 +545,9 @@
           </tr>
         </tbody>
       </table>
+      <div class="callout ok">
+        <strong>Kiểm tra chéo 2 tầng model (mặc định bật):</strong> Lượt 1 luôn dùng model chính nhanh/tiết kiệm quota (vd <code>gemini-flash-lite-latest</code>). <em>Chỉ khi</em> lượt 1 nghi thiếu hoặc chưa rõ nối đất di động, thử hết điện, vị trí cắt điện, PA…, tiện ích mới tự động gửi đúng ảnh hiện trường sang model tầng 2 mạnh hơn (mặc định <code>gemini-flash-latest</code> / <code>gpt-4o</code>) để xác nhận lại trước khi kết luận. Nếu model tầng 2 trùng model chính hoặc bị giới hạn quota, tiện ích sẽ giữ nguyên kết quả tầng 1.
+      </div>
     </section>
 
     <section id="truc-telegram" class="section">
@@ -598,7 +601,7 @@
     </section>
 
     <div class="footer">
-      Ho-tro-ECP &nbsp;•&nbsp; Phiên bản v1.4.3 &nbsp;•&nbsp; Tài liệu hướng dẫn tích hợp sẵn (có thể bấm <strong>Mở toàn trang</strong> để in / lưu PDF bằng <code>Ctrl + P</code>)
+      Ho-tro-ECP &nbsp;•&nbsp; Phiên bản v1.4.4 &nbsp;•&nbsp; Tài liệu hướng dẫn tích hợp sẵn (có thể bấm <strong>Mở toàn trang</strong> để in / lưu PDF bằng <code>Ctrl + P</code>)
     </div>
   </main>
 </body>
