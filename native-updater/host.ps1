@@ -45,22 +45,97 @@ function Send-NativeMessage($obj) {
 
 $scriptDirRoot = $PSScriptRoot
 
-function Resolve-TargetDirs {
-  if ($env:ECP_NATIVE_TEST_INSTALL_DIR) {
-    $inst = $env:ECP_NATIVE_TEST_INSTALL_DIR
-    return @{ installDir = $inst; extDir = (Join-Path $inst 'extension') }
+function Read-DiskManifestVersion([string]$dir) {
+  if (-not $dir) { return '' }
+  $mf = Join-Path $dir 'manifest.json'
+  if (-not (Test-Path -LiteralPath $mf)) { return '' }
+  try {
+    $m = [IO.File]::ReadAllText($mf, [Text.Encoding]::UTF8) | ConvertFrom-Json
+    if ($m -and $m.version) { return ([string]$m.version).Trim() }
+  } catch {}
+  return ''
+}
+
+function Find-BrowserExtensionPath([string]$extId) {
+  $cleanId = [string]$extId
+  if ($cleanId -notmatch '^[a-p]{32}$') { return $null }
+
+  $roots = @()
+  if ($env:ECP_NATIVE_TEST_USER_DATA_ROOTS) {
+    $roots = $env:ECP_NATIVE_TEST_USER_DATA_ROOTS.Split(';') | ForEach-Object { $_.Trim() } | Where-Object { $_ }
+  } else {
+    $roots = @(
+      (Join-Path $env:LOCALAPPDATA 'Google\Chrome\User Data'),
+      (Join-Path $env:LOCALAPPDATA 'Microsoft\Edge\User Data'),
+      (Join-Path $env:LOCALAPPDATA 'CocCoc\Browser\User Data'),
+      (Join-Path $env:LOCALAPPDATA 'BraveSoftware\Brave-Browser\User Data')
+    )
   }
+
+  foreach ($root in $roots) {
+    if (-not (Test-Path -LiteralPath $root)) { continue }
+    $profiles = Get-ChildItem -LiteralPath $root -Directory -ErrorAction SilentlyContinue | Where-Object {
+      $_.Name -eq 'Default' -or
+      $_.Name -like 'Profile *' -or
+      (Test-Path -LiteralPath (Join-Path $_.FullName 'Secure Preferences')) -or
+      (Test-Path -LiteralPath (Join-Path $_.FullName 'Preferences'))
+    }
+    foreach ($prof in $profiles) {
+      foreach ($pfName in @('Secure Preferences', 'Preferences')) {
+        $pfPath = Join-Path $prof.FullName $pfName
+        if (-not (Test-Path -LiteralPath $pfPath)) { continue }
+        try {
+          $j = [IO.File]::ReadAllText($pfPath, [Text.Encoding]::UTF8) | ConvertFrom-Json
+          $settings = $j.extensions.settings
+          if (-not $settings) { continue }
+          $prop = $settings.PSObject.Properties[$cleanId]
+          if (-not $prop -or -not $prop.Value -or -not $prop.Value.path) { continue }
+          $ePath = [string]$prop.Value.path
+          $mf = Join-Path $ePath 'manifest.json'
+          if (-not (Test-Path -LiteralPath $mf)) { continue }
+          $m = [IO.File]::ReadAllText($mf, [Text.Encoding]::UTF8) | ConvertFrom-Json
+          if (-not $m -or [int]$m.manifest_version -ne 3) { continue }
+          $mName = [string]$m.name
+          if ($mName -eq 'Ho-tro-ECP' -or $mName -like 'ECP*') {
+            return ([IO.Path]::GetFullPath($ePath)).TrimEnd([char]92)
+          }
+        } catch {}
+      }
+    }
+  }
+  return $null
+}
+
+function Resolve-TargetDirs([string]$extId) {
+  if ($env:ECP_NATIVE_TEST_INSTALL_DIR) {
+    $inst = ([IO.Path]::GetFullPath($env:ECP_NATIVE_TEST_INSTALL_DIR)).TrimEnd([char]92)
+    return @{ installDir = $inst; extDir = (Join-Path $inst 'extension'); sidecarDir = $inst; resolvedBy = 'env' }
+  }
+
+  $foundExt = Find-BrowserExtensionPath $extId
+  if ($foundExt) {
+    $leaf = Split-Path -Leaf $foundExt
+    $parent = Split-Path -Parent $foundExt
+    if ($leaf -ieq 'extension' -and (Split-Path -Leaf $parent) -ieq 'dist') {
+      return @{ installDir = (Split-Path -Parent $parent); extDir = $foundExt; sidecarDir = $null; resolvedBy = 'extensionId' }
+    }
+    if ($leaf -ieq 'extension') {
+      return @{ installDir = $parent; extDir = $foundExt; sidecarDir = $parent; resolvedBy = 'extensionId' }
+    }
+    return @{ installDir = $foundExt; extDir = $foundExt; sidecarDir = $null; resolvedBy = 'extensionId' }
+  }
+
   $hostDir = $scriptDirRoot
   $inst = Split-Path -Parent $hostDir
   $stdExt = Join-Path $inst 'extension'
-  if (Test-Path (Join-Path $stdExt 'manifest.json')) {
-    return @{ installDir = $inst; extDir = $stdExt }
+  if (Test-Path -LiteralPath (Join-Path $stdExt 'manifest.json')) {
+    return @{ installDir = $inst; extDir = $stdExt; sidecarDir = $inst; resolvedBy = 'scriptDir' }
   }
   $devExt = Join-Path $inst 'dist\extension'
-  if (Test-Path (Join-Path $devExt 'manifest.json')) {
-    return @{ installDir = $inst; extDir = $devExt }
+  if (Test-Path -LiteralPath (Join-Path $devExt 'manifest.json')) {
+    return @{ installDir = $inst; extDir = $devExt; sidecarDir = $null; resolvedBy = 'scriptDir' }
   }
-  return @{ installDir = $inst; extDir = $stdExt }
+  return @{ installDir = $inst; extDir = $stdExt; sidecarDir = $inst; resolvedBy = 'scriptDir' }
 }
 
 function Move-DirWithRetry([string]$src, [string]$dst) {
@@ -76,14 +151,15 @@ function Move-DirWithRetry([string]$src, [string]$dst) {
   }
 }
 
-$dirs = Resolve-TargetDirs
-$installDir = $dirs.installDir
-$extDir = $dirs.extDir
-$hostVersion = '1.4.0'
+$hostVersion = '1.5.0'
 
 try {
   $msg = Read-NativeMessage
   if ($null -eq $msg) { exit 0 }
+
+  $dirs = Resolve-TargetDirs ([string]$msg.extensionId)
+  $installDir = $dirs.installDir
+  $extDir = $dirs.extDir
 
   $action = [string]$msg.action
   if ($action -eq 'ping') {
@@ -93,6 +169,8 @@ try {
       hostVersion = $hostVersion
       installDir = $installDir
       extensionDir = $extDir
+      resolvedBy = $dirs.resolvedBy
+      diskVersion = (Read-DiskManifestVersion $extDir)
     })
     exit 0
   }
@@ -125,7 +203,8 @@ try {
   $tempRoot = Join-Path ([System.IO.Path]::GetTempPath()) "ho-tro-ecp-update-$stamp"
   $zipFile = Join-Path $tempRoot 'pkg.zip'
   $extractDir = Join-Path $tempRoot 'extract'
-  $backupDir = Join-Path $installDir ".ecp-ext-backup-$stamp"
+  $extParent = Split-Path -Parent $extDir
+  $backupDir = Join-Path $extParent ".ecp-ext-backup-$stamp"
 
   New-Item -ItemType Directory -Path $tempRoot -Force | Out-Null
   New-Item -ItemType Directory -Path $extractDir -Force | Out-Null
@@ -138,12 +217,12 @@ try {
     })
 
     if ($localTestZip) {
-      if (-not (Test-Path $localTestZip)) {
+      if (-not (Test-Path -LiteralPath $localTestZip)) {
         throw 'Khong tim thay goi zip cuc bo de kiem thu.'
       }
-      Copy-Item -Path $localTestZip -Destination $zipFile -Force | Out-Null
+      Copy-Item -LiteralPath $localTestZip -Destination $zipFile -Force | Out-Null
     } else {
-      Invoke-WebRequest -UseBasicParsing -Uri $zipUrl -OutFile $zipFile -Headers @{ 'User-Agent' = 'Ho-tro-ECP-NativeUpdater/1.4.0' } | Out-Null
+      Invoke-WebRequest -UseBasicParsing -Uri $zipUrl -OutFile $zipFile -Headers @{ 'User-Agent' = "Ho-tro-ECP-NativeUpdater/$hostVersion" } | Out-Null
     }
 
     Send-NativeMessage ([ordered]@{
@@ -155,12 +234,12 @@ try {
     [System.IO.Compression.ZipFile]::ExtractToDirectory($zipFile, $extractDir)
 
     $candidateExt = $null
-    if (Test-Path (Join-Path $extractDir 'extension\manifest.json')) {
+    if (Test-Path -LiteralPath (Join-Path $extractDir 'extension\manifest.json')) {
       $candidateExt = Join-Path $extractDir 'extension'
-    } elseif (Test-Path (Join-Path $extractDir 'manifest.json')) {
+    } elseif (Test-Path -LiteralPath (Join-Path $extractDir 'manifest.json')) {
       $candidateExt = $extractDir
     } else {
-      $found = Get-ChildItem -Path $extractDir -Filter 'manifest.json' -Recurse -ErrorAction SilentlyContinue | Select-Object -First 1
+      $found = Get-ChildItem -LiteralPath $extractDir -Filter 'manifest.json' -Recurse -ErrorAction SilentlyContinue | Select-Object -First 1
       if ($found) { $candidateExt = $found.Directory.FullName }
     }
 
@@ -168,8 +247,8 @@ try {
       throw 'Goi cap nhat thieu extension/manifest.json.'
     }
 
-    $manifestObj = Get-Content -Path (Join-Path $candidateExt 'manifest.json') -Raw -Encoding UTF8 | ConvertFrom-Json
-    $newVersion = [string]$manifestObj.version
+    $manifestObj = [IO.File]::ReadAllText((Join-Path $candidateExt 'manifest.json'), [Text.Encoding]::UTF8) | ConvertFrom-Json
+    $newVersion = ([string]$manifestObj.version).Trim()
     if (-not $newVersion -or [int]$manifestObj.manifest_version -ne 3) {
       throw 'manifest.json trong goi cap nhat khong hop le.'
     }
@@ -180,55 +259,111 @@ try {
       message = "Dang thay the tep tien ich len v$newVersion..."
     })
 
-    if (-not (Test-Path $installDir)) {
-      New-Item -ItemType Directory -Path $installDir -Force | Out-Null
-    }
-
-    $extParent = Split-Path -Parent $extDir
-    if (-not (Test-Path $extParent)) {
+    if (-not (Test-Path -LiteralPath $extParent)) {
       New-Item -ItemType Directory -Path $extParent -Force | Out-Null
     }
 
-    $stagedSwap = Join-Path $extParent ".ecp-ext-new-$stamp"
-    Copy-Item -Path $candidateExt -Destination $stagedSwap -Recurse -Force | Out-Null
+    $normHost = ([IO.Path]::GetFullPath($scriptDirRoot)).TrimEnd([char]92).ToLowerInvariant()
+    $normExt = ([IO.Path]::GetFullPath($extDir)).TrimEnd([char]92).ToLowerInvariant()
+    $hostInsideExt = ($normHost -eq $normExt) -or $normHost.StartsWith($normExt + '\')
 
-    $movedOld = $false
-    if (Test-Path $extDir) {
-      Move-DirWithRetry $extDir $backupDir
-      $movedOld = $true
-    }
-
-    try {
-      Move-DirWithRetry $stagedSwap $extDir
-    } catch {
-      if ($movedOld -and (Test-Path $backupDir) -and -not (Test-Path $extDir)) {
-        try { Move-DirWithRetry $backupDir $extDir } catch {}
+    if ($hostInsideExt -and (Test-Path -LiteralPath $extDir)) {
+      # Preserve running native-updater folder when hosted inside extensionDir
+      New-Item -ItemType Directory -Path $backupDir -Force | Out-Null
+      try {
+        Get-ChildItem -LiteralPath $extDir -Force | Where-Object { $_.Name -ine 'native-updater' } | ForEach-Object {
+          Copy-Item -LiteralPath $_.FullName -Destination (Join-Path $backupDir $_.Name) -Recurse -Force | Out-Null
+        }
+        Get-ChildItem -LiteralPath $extDir -Force | Where-Object { $_.Name -ine 'native-updater' } | ForEach-Object {
+          Remove-Item -LiteralPath $_.FullName -Recurse -Force | Out-Null
+        }
+        Get-ChildItem -LiteralPath $candidateExt -Force | ForEach-Object {
+          Copy-Item -LiteralPath $_.FullName -Destination (Join-Path $extDir $_.Name) -Recurse -Force | Out-Null
+        }
+      } catch {
+        if (Test-Path -LiteralPath $backupDir) {
+          Get-ChildItem -LiteralPath $extDir -Force | Where-Object { $_.Name -ine 'native-updater' } | ForEach-Object {
+            Remove-Item -LiteralPath $_.FullName -Recurse -Force -ErrorAction SilentlyContinue | Out-Null
+          }
+          Get-ChildItem -LiteralPath $backupDir -Force | ForEach-Object {
+            Copy-Item -LiteralPath $_.FullName -Destination (Join-Path $extDir $_.Name) -Recurse -Force | Out-Null
+          }
+        }
+        throw
       }
-      throw
-    }
+    } else {
+      $stagedSwap = Join-Path $extParent ".ecp-ext-new-$stamp"
+      Copy-Item -LiteralPath $candidateExt -Destination $stagedSwap -Recurse -Force | Out-Null
 
-    # Refresh sidecar docs & scripts in installDir (never overwrite running host.cmd / host.ps1)
-    $sidecars = @('HUONG_DAN_SU_DUNG.html', 'HUONG_DAN_CAI_DAT.txt', 'CapNhat-ECP.bat', 'CaiDat-CapNhatTuDong.bat')
-    foreach ($sc in $sidecars) {
-      $scSrc = Join-Path $extractDir $sc
-      if (Test-Path $scSrc) {
-        try { Copy-Item -Path $scSrc -Destination (Join-Path $installDir $sc) -Force | Out-Null } catch {}
+      $movedOld = $false
+      if (Test-Path -LiteralPath $extDir) {
+        Move-DirWithRetry $extDir $backupDir
+        $movedOld = $true
+      }
+
+      try {
+        Move-DirWithRetry $stagedSwap $extDir
+      } catch {
+        if ($movedOld -and (Test-Path -LiteralPath $backupDir) -and -not (Test-Path -LiteralPath $extDir)) {
+          try { Move-DirWithRetry $backupDir $extDir } catch {}
+        }
+        throw
       }
     }
 
-    if (Test-Path $backupDir) {
-      try { Remove-Item -Path $backupDir -Recurse -Force -ErrorAction SilentlyContinue | Out-Null } catch {}
+    $writtenManifestPath = Join-Path $extDir 'manifest.json'
+    if (-not (Test-Path -LiteralPath $writtenManifestPath)) {
+      throw "Khong thay manifest.json sau khi cap nhat tai: $extDir"
+    }
+    try { (Get-Item -LiteralPath $writtenManifestPath).LastWriteTime = Get-Date } catch {}
+    $writtenVer = Read-DiskManifestVersion $extDir
+    if ($writtenVer -ne $newVersion) {
+      throw "Xac minh sau cap nhat that bai: mong doi v$newVersion nhung thu muc $extDir dang la v$writtenVer."
+    }
+
+    # Refresh sidecar docs & scripts in sidecarDir (if standard install layout)
+    if ($dirs.sidecarDir -and (Test-Path -LiteralPath $dirs.sidecarDir)) {
+      $sidecars = @('HUONG_DAN_SU_DUNG.html', 'HUONG_DAN_CAI_DAT.txt', 'CapNhat-ECP.bat', 'CaiDat-CapNhatTuDong.bat')
+      foreach ($sc in $sidecars) {
+        $scSrc = Join-Path $extractDir $sc
+        if (Test-Path -LiteralPath $scSrc) {
+          try { Copy-Item -LiteralPath $scSrc -Destination (Join-Path $dirs.sidecarDir $sc) -Force | Out-Null } catch {}
+        }
+      }
+    }
+
+    # Safely self-refresh native-updater host scripts when bundled in release zip
+    if ($env:ECP_NATIVE_SKIP_SELF_UPDATE -ne '1') {
+      foreach ($hf in @('host.ps1', 'host.cmd')) {
+        $hSrc = Join-Path $extractDir ("native-updater\$hf")
+        $hDst = Join-Path $scriptDirRoot $hf
+        if ((Test-Path -LiteralPath $hSrc) -and (Test-Path -LiteralPath $scriptDirRoot)) {
+          try {
+            $normSrc = [IO.Path]::GetFullPath($hSrc).ToLowerInvariant()
+            $normDst = [IO.Path]::GetFullPath($hDst).ToLowerInvariant()
+            if ($normSrc -ne $normDst) {
+              Copy-Item -LiteralPath $hSrc -Destination $hDst -Force | Out-Null
+            }
+          } catch {}
+        }
+      }
+    }
+
+    if (Test-Path -LiteralPath $backupDir) {
+      try { Remove-Item -LiteralPath $backupDir -Recurse -Force -ErrorAction SilentlyContinue | Out-Null } catch {}
     }
 
     Send-NativeMessage ([ordered]@{
       type = 'done'
       ok = $true
       version = $newVersion
+      extensionDir = $extDir
+      resolvedBy = $dirs.resolvedBy
       message = "Cap nhat thanh cong len v$newVersion!"
     })
   } finally {
-    if (Test-Path $tempRoot) {
-      try { Remove-Item -Path $tempRoot -Recurse -Force -ErrorAction SilentlyContinue | Out-Null } catch {}
+    if (Test-Path -LiteralPath $tempRoot) {
+      try { Remove-Item -LiteralPath $tempRoot -Recurse -Force -ErrorAction SilentlyContinue | Out-Null } catch {}
     }
   }
 } catch {

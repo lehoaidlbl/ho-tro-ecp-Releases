@@ -1,6 +1,6 @@
 ﻿====================================================================
 HƯỚNG DẪN CÀI ĐẶT & SỬ DỤNG TIỆN ÍCH Ho-tro-ECP
-Phiên bản: v1.4.4
+Phiên bản: v1.4.5
 ====================================================================
 
 Extension chạy hoàn toàn trên trình duyệt (không cần cài Node.js,
@@ -16,8 +16,9 @@ không lưu mật khẩu hay cookie).
 3. Bật công tắc "Developer mode" (Chế độ dành cho nhà phát triển)
    ở góc trên bên phải (Chrome) hoặc bên trái (Edge).
 4. Nhấn nút "Load unpacked" (Tải tiện ích đã giải nén).
-5. Chọn đúng thư mục "extension" bên trong thư mục vừa giải nén
-   (thư mục có chứa file manifest.json).
+5. BẮT BUỘC chọn đúng thư mục con "extension" bên trong thư mục vừa giải nén
+   (ví dụ: E:\Ho-tro-ECP-v1.4.5\extension — nơi chứa file manifest.json).
+   KHÔNG chọn thư mục ngoài vì sẽ báo lỗi "Tệp kê khai bị thiếu".
 
 Mẹo: Mở file HUONG_DAN_SU_DUNG.html cùng thư mục để xem bản hướng dẫn
 trực quan đầy đủ (có màu nhãn, bảng giải thích và câu hỏi thường gặp).
